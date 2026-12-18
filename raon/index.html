@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>크리스마스 라온방문 | 오직예수로교회</title>
+
+  <!-- 카카오톡 등 SNS 공유 시 예쁘게 보이는 미리보기 태그 (OG 태그) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="크리스마스 라온방문" />
+  <meta property="og:description" content="정신건강 회복당사자들에게 전하는 특별한 위로 · 2026년 12월 24일(목) 오후 3시" />
+  <meta property="og:image" content="https://onewayjesuschurch.netlify.app/raon/poster.png" />
+  <meta property="og:url" content="https://onewayjesuschurch.netlify.app/raon/" />
+
+  <!-- 정갈한 한글 웹폰트 (Noto Serif KR / Pretendard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --card-bg: #ffffff;
+      --pine-dark: #1f3d2e;
+      --pine-light: #2d5a43;
+      --christmas-red: #8c2626;
+      --gold: #c69c53;
+      --gold-soft: #e6d5b8;
+      --text-main: #2b2623;
+      --text-sub: #6b625b;
+      --border-soft: #eae0d2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: #ebe4d8;
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* 모바일 세로형 프레임 (PC에서도 깔끔한 모바일 뷰로 중앙 정렬) */
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-cream);
+      min-height: 100vh;
+      box-shadow: 0 10px 35px rgba(31, 61, 46, 0.12);
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    /* 상단 크리스마스 장식 바 */
+    .top-ribbon {
+      background: linear-gradient(90deg, var(--pine-dark), var(--pine-light), var(--pine-dark));
+      color: #f9ecd2;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    /* 헤더 영역 */
+    .header {
+      text-align: center;
+      padding: 36px 24px 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(140, 38, 38, 0.1);
+      color: var(--christmas-red);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--pine-dark);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background-color: var(--gold);
+      margin: 20px auto 0;
+      border-radius: 2px;
+    }
+
+    /* 포스터 이미지 영역 */
+    .poster-section {
+      padding: 0 20px 24px;
+    }
+
+    .poster-frame {
+      background-color: var(--card-bg);
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .poster-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .poster-fallback {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 13px;
+      background: #f5efe6;
+      border-radius: 10px;
+    }
+
+    /* 따뜻한 인사말 카드 */
+    .card {
+      background-color: var(--card-bg);
+      margin: 0 20px 18px;
+      padding: 24px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pine-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .message {
+      font-size: 14.5px;
+      color: #463f3a;
+      line-height: 1.75;
+      word-break: keep-all;
+      text-align: center;
+    }
+
+    /* 방문 정보 리스트 */
+    .info-list {
+      list-style: none;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      gap: 12px;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      width: 72px;
+      flex-shrink: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--christmas-red);
+    }
+
+    .info-value {
+      font-size: 14.5px;
+      color: var(--text-main);
+      font-weight: 500;
+      word-break: keep-all;
+      flex: 1;
+    }
+
+    /* 지도 보기 버튼 */
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pine-dark);
+      background-color: #f1f5f2;
+      border: 1px solid #d4e0d8;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .map-btn:hover {
+      background-color: #e2ebe5;
+    }
+
+    /* 미션펀드 버튼 영역 */
+    .cta-section {
+      padding: 4px 20px 18px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, var(--christmas-red), #a83232);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(140, 38, 38, 0.28);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 10px rgba(140, 38, 38, 0.22);
+    }
+
+    /* 계좌 후원 박스 */
+    .account-box {
+      background-color: #f9f5ee;
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .bank-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine-light);
+      margin-bottom: 4px;
+    }
+
+    .account-number {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .account-holder {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 16px;
+      background-color: var(--pine-dark);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--pine-light);
+    }
+
+    /* 푸터 */
+    .footer {
+      text-align: center;
+      padding: 28px 20px 12px;
+      color: var(--text-sub);
+    }
+
+    .church-kr {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pine-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .church-en {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* 복사 완료 토스트 메시지 */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: rgba(31, 61, 46, 0.95);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- 상단 리본 -->
+    <div class="top-ribbon">✦ MERRY CHRISTMAS · 2026 ✦</div>
+
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="badge">미션펀드 후원 안내</div>
+      <h1 class="title">크리스마스 라온방문</h1>
+      <p class="subtitle">정신건강 회복당사자들에게 전하는 특별한 위로</p>
+      <div class="divider"></div>
+    </header>
+
+    <!-- 포스터 이미지 -->
+    <section class="poster-section">
+      <div class="poster-frame">
+        <!-- 같은 폴더에 포스터 이미지를 poster.png 이름으로 넣어 주세요 -->
+        <img
+          src="poster.png"
+          alt="2026 크리스마스 라온방문 포스터"
+          class="poster-img"
+          onerror="this.style.display='none'; document.getElementById('posterFallback').style.display='block';"
+        />
+        <div id="posterFallback" class="poster-fallback">
+          같은 폴더에 포스터 이미지를 <strong>poster.png</strong> 이름으로 넣어 주시면 이곳에 표시됩니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 따뜻한 초대의 글 -->
+    <section class="card">
+      <p class="message">
+        성탄의 기쁨이 온 세상에 가득한 계절,<br />
+        이번 크리스마스에는 조금 더 특별한 이웃들을 찾아가<br />
+        예수님의 따뜻한 사랑을 나누려 합니다.<br /><br />
+        작은 손길들이 모여 누군가에게는<br />
+        올겨울 가장 따뜻한 기억이 됩니다.<br />
+        함께 마음을 모아주시고 기도로 동참해 주세요.
+      </p>
+    </section>
+
+    <!-- 방문 안내 정보 -->
+    <section class="card">
+      <h2 class="card-title">🎄 방문 안내</h2>
+      <ul class="info-list">
+        <li class="info-item">
+          <span class="info-label">시설명</span>
+          <span class="info-value">라온지역전환사회시설</span>
+        </li>
+        <li class="info-item">
+          <span class="info-label">방문 일정</span>
+          <span class="info-value">2026년 12월 24일 (목) 오후 3시</span>
+        </li>
+        <li class="info-item">
+          <span class="info-label">방문 장소</span>
+          <div class="info-value">
+            경기도 포천시 삼육사로2029 엘리트빌리지 가동<br />
+            <a
+              href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8F%AC%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%9C%A1%EC%82%AC%EB%A1%9C2029%20%EC%97%98%EB%A6%AC%ED%8A%B8%EB%B9%8C%EB%A6%AC%EC%A7%80"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-btn"
+            >
+              📍 지도 보기
+            </a>
+          </div>
+        </li>
+        <li class="info-item">
+          <span class="info-label">후원 내용</span>
+          <span class="info-value">과일 · 다과 · 선물 · 기도 후원</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 미션펀드 후원하기 버튼: 실제 미션펀드 글 주소가 확정되기 전까지 임시로 숨김 처리했습니다.
+         주소를 받으면 이 주석을 풀고 href 값만 실제 주소로 바꾸면 바로 다시 나타납니다.
+    <section class="cta-section">
+      <a
+        href="https://여기에_실제_미션펀드_글_주소_입력"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        🎁 미션펀드 후원하기
+      </a>
+    </section>
+    -->
+
+    <!-- 계좌 후원 안내 -->
+    <section class="card">
+      <h2 class="card-title">💝 계좌로 마음 전하기</h2>
+      <div class="account-box">
+        <div class="bank-name">하나은행</div>
+        <div class="account-number" id="accountNumber">5679-1026-118307</div>
+        <div class="account-holder">예금주: 박도균</div>
+        <button type="button" class="btn-copy" onclick="copyAccount()">
+          📋 계좌번호 복사
+        </button>
+      </div>
+    </section>
+
+    <!-- 하단 교회명 -->
+    <footer class="footer">
+      <div class="church-kr">오직예수로교회</div>
+      <div class="church-en">ONLY JESUS CHURCH</div>
+    </footer>
+  </div>
+
+  <!-- 복사 완료 알림 -->
+  <div id="toast" class="toast">계좌번호가 복사되었습니다</div>
+
+  <script>
+    function copyAccount() {
+      const accountText = '5679-1026-118307';
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(accountText).then(showToast).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+
+      function fallbackCopy() {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = accountText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast();
+      }
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
