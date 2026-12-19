@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f3d2e" />
+  <title>2026 연말 사역 보고 및 기도편지 | 오직예수로교회</title>
+  <meta name="description" content="한 해를 마무리하는 12월, 동두천 오직예수로교회의 연말 사역을 보고하고 기도제목을 나눕니다. 담임목사 박도균." />
+
+  <!-- 카카오톡 등 SNS 공유 시 미리보기 태그 (OG 태그) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 연말 사역 보고 및 기도편지 | 오직예수로교회" />
+  <meta property="og:description" content="동두천 오직예수로교회를 기도와 물질로 함께 세워 주시는 모든 동역자님께 진심으로 감사드립니다." />
+  <meta property="og:image" content="https://onewayjesuschurch.netlify.app/report/images/hero-church.jpg" />
+  <meta property="og:url" content="https://onewayjesuschurch.netlify.app/report/" />
+
+  <!-- 정갈한 한글 웹폰트 (Noto Serif KR / Pretendard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --card-bg: #ffffff;
+      --pine-dark: #1f3d2e;
+      --pine-light: #2d5a43;
+      --christmas-red: #8c2626;
+      --gold: #c69c53;
+      --gold-soft: #e6d5b8;
+      --text-main: #2b2623;
+      --text-sub: #6b625b;
+      --border-soft: #eae0d2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: #ebe4d8;
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* 모바일 세로형 프레임 (PC에서도 깔끔한 모바일 뷰로 중앙 정렬) */
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-cream);
+      min-height: 100vh;
+      box-shadow: 0 10px 35px rgba(31, 61, 46, 0.12);
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* 상단 장식 바 */
+    .top-ribbon {
+      background: linear-gradient(90deg, var(--pine-dark), var(--pine-light), var(--pine-dark));
+      color: #f9ecd2;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 11.5px;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    /* 히어로 사진 */
+    .hero {
+      padding: 20px 20px 0;
+    }
+
+    .hero-frame {
+      background-color: var(--card-bg);
+      padding: 7px;
+      border-radius: 18px;
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    /* 헤더 영역 */
+    .header {
+      text-align: center;
+      padding: 28px 24px 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(140, 38, 38, 0.1);
+      color: var(--christmas-red);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--pine-dark);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background-color: var(--gold);
+      margin: 18px auto 0;
+      border-radius: 2px;
+    }
+
+    /* 카드 공통 */
+    .card {
+      background-color: var(--card-bg);
+      margin: 0 20px 18px;
+      padding: 24px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pine-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      word-break: keep-all;
+    }
+
+    .card-title .ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .message {
+      font-size: 14.5px;
+      color: #463f3a;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+
+    .message p + p {
+      margin-top: 12px;
+    }
+
+    /* 인사말 */
+    .greeting-photo {
+      margin: 0 0 18px;
+    }
+
+    .greeting-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+    }
+
+    .greeting-photo figcaption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .greeting-hello {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--christmas-red);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .greeting-sign {
+      margin-top: 16px;
+      text-align: right;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .greeting-sign strong {
+      color: var(--pine-dark);
+      font-weight: 700;
+    }
+
+    /* 예배 안내 리스트 */
+    .worship-list {
+      list-style: none;
+      margin-bottom: 14px;
+    }
+
+    .worship-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .worship-item:first-child {
+      padding-top: 0;
+    }
+
+    .worship-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .worship-ico {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background-color: #f3f0e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .worship-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .worship-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      word-break: keep-all;
+      line-height: 1.55;
+    }
+
+    .section-note {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      word-break: keep-all;
+      text-align: center;
+      background-color: #f7f3ec;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    /* 사역 소식 */
+    .news-photo {
+      margin-bottom: 18px;
+    }
+
+    .news-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .news-photo figcaption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .news-item + .news-item {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .news-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .news-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--pine-dark);
+      word-break: keep-all;
+    }
+
+    .news-date {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--christmas-red);
+      background-color: rgba(140, 38, 38, 0.09);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      font-size: 14.5px;
+      color: #463f3a;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+
+    .news-place {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .hope-box {
+      margin-top: 12px;
+      background-color: #f9f5ee;
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #5a4a37;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .poster-frame {
+      margin-top: 14px;
+      background-color: #fffdf9;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-soft);
+    }
+
+    .poster-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 9px;
+    }
+
+    .poster-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      word-break: keep-all;
+      text-align: center;
+    }
+
+    /* 기도제목 */
+    .prayer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prayer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background-color: #f9f5ee;
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 14px 14px 14px 12px;
+    }
+
+    .prayer-num {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--christmas-red);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .prayer-text {
+      flex: 1;
+      font-size: 14px;
+      color: #3f3833;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    /* 연결 링크 버튼 */
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 13px;
+      word-break: keep-all;
+      transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--christmas-red), #a83232);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(140, 38, 38, 0.26);
+    }
+
+    .btn-secondary {
+      background-color: #f1f5f2;
+      color: var(--pine-dark);
+      border: 1px solid #d4e0d8;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2ebe5;
+    }
+
+    /* 계좌 안내 */
+    .account-box {
+      background-color: #f9f5ee;
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .account-box + .account-box {
+      margin-top: 12px;
+    }
+
+    .wrapper .bank-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine-light);
+      margin-bottom: 4px;
+    }
+
+    .account-number {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .account-holder {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 16px;
+      background-color: var(--pine-dark);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.2s;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--pine-light);
+    }
+
+    .btn-copy:active {
+      background-color: var(--pine-light);
+    }
+
+    /* 교회 주소 */
+    .church-info {
+      text-align: center;
+    }
+
+    .church-info .church-kr {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pine-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .church-info .church-en {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    .address {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .address-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pine-dark);
+      background-color: #f1f5f2;
+      border: 1px solid #d4e0d8;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .map-btn:hover {
+      background-color: #e2ebe5;
+    }
+
+    /* 푸터 */
+    .footer {
+      text-align: center;
+      padding: 20px 20px 8px;
+      color: var(--text-sub);
+    }
+
+    .footer .church-kr {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pine-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .footer .church-en {
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* 복사 완료 토스트 메시지 */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: rgba(31, 61, 46, 0.95);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 360px) {
+      .title {
+        font-size: 25px;
+      }
+      .account-number {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- 상단 장식 바 -->
+    <div class="top-ribbon">✦ 2026 YEAR-END REPORT · ONLY JESUS CHURCH ✦</div>
+
+    <!-- 히어로 사진 -->
+    <section class="hero">
+      <div class="hero-frame">
+        <img
+          src="images/hero-church.jpg"
+          alt="성탄 장식으로 꾸며진 오직예수로교회 본당"
+          class="hero-img"
+          width="700"
+          height="450"
+        />
+      </div>
+    </section>
+
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="badge">2026 연말 사역 보고</div>
+      <h1 class="title">2026 연말 사역 보고 및 기도편지</h1>
+      <p class="subtitle">오직예수로교회 (담임목사 박도균)</p>
+      <div class="divider"></div>
+    </header>
+
+    <!-- 담임목사 인사말 -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">💌</span> 담임목사 인사말</h2>
+      <figure class="greeting-photo">
+        <img
+          src="images/pastor-couple.jpg"
+          alt="오직예수로교회 담임목사 박도균 목사와 사모"
+          width="1080"
+          height="700"
+        />
+        <figcaption>담임목사 박도균 · 사모</figcaption>
+      </figure>
+      <p class="greeting-hello">안녕하세요. 박도균 목사입니다.</p>
+      <div class="message">
+        <p>
+          한 해를 마무리하는 12월, 동두천 오직예수로교회를 기도와 물질로 함께 세워 주시는 모든 동역자님께 진심으로 감사드립니다.
+          후원자님들의 귀한 섬김 덕분에 개척 2년째를 맞이한 저희 교회가 말씀과 은혜 안에서 든든히 서 가고 있습니다.
+        </p>
+        <p>
+          12월을 맞이하여 교회의 소식과 함께 동역자님들의 기도와 손길이 필요한 기도제목을 나눕니다.
+        </p>
+      </div>
+      <p class="greeting-sign"><strong>오직예수로교회 담임목사 박도균</strong></p>
+    </section>
+
+    <!-- 교회 예배 및 복음 사역 -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">⛪</span> 교회 예배 및 복음 사역</h2>
+      <ul class="worship-list">
+        <li class="worship-item">
+          <div class="worship-ico">🙏</div>
+          <div>
+            <div class="worship-name">주일 오전 · 오후 예배</div>
+            <div class="worship-desc">말씀 선포와 찬양으로 함께 드리는 주일 예배</div>
+          </div>
+        </li>
+        <li class="worship-item">
+          <div class="worship-ico">🔥</div>
+          <div>
+            <div class="worship-name">금요철야기도회</div>
+            <div class="worship-desc">한 주를 마무리하며 기도로 주 앞에 나아가는 밤</div>
+          </div>
+        </li>
+        <li class="worship-item">
+          <div class="worship-ico">🇰🇷</div>
+          <div>
+            <div class="worship-name">토요 호국예배</div>
+            <div class="worship-desc">나라와 민족을 위한 기도</div>
+          </div>
+        </li>
+        <li class="worship-item">
+          <div class="worship-ico">🌅</div>
+          <div>
+            <div class="worship-name">매일 새벽 · 저녁 기도회</div>
+            <div class="worship-desc">새벽부터 저녁까지 기도가 멈추지 않는 교회</div>
+          </div>
+        </li>
+      </ul>
+      <p class="section-note">
+        동두천 복음화와 다음세대 양육을 위해 섬기고 있습니다.
+      </p>
+    </section>
+
+    <!-- 12월 사역 소식 -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">🎄</span> 12월 사역 소식</h2>
+
+      <figure class="news-photo">
+        <img
+          src="images/ministry-christmas.jpg"
+          alt="찬양을 인도하는 담임목사 부부와 성탄 선물 나눔"
+          width="700"
+          height="450"
+          loading="lazy"
+        />
+        <figcaption>찬양 인도와 함께 준비한 성탄 선물 나눔</figcaption>
+      </figure>
+
+      <div class="news-item">
+        <div class="news-head">
+          <h3 class="news-title">🥬 교회 김장 나눔</h3>
+          <span class="news-date">12월 12일</span>
+        </div>
+        <p class="news-body">
+          성도들과 함께 겨울을 나기 위한 김장을 담그며 공동체의 정을 나누었습니다.
+        </p>
+        <div class="hope-box">
+          현재 교회에 김치냉장고가 없어 채워지기를 소망하며 기도하고 있습니다.
+        </div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <h3 class="news-title">🎁 2026 크리스마스 라온방문</h3>
+          <span class="news-date">12월 24일 목요일 오후 3시</span>
+        </div>
+        <p class="news-body">
+          포천 라온지역전환사회시설을 찾아가 환우분들과 성탄 축복 예배를 드리고 과일 · 다과 · 선물을 나누며 위로와 복음을 전합니다.
+        </p>
+        <p class="news-place">
+          📍 경기도 포천시 삼육사로2029 엘리트빌리지 가동
+        </p>
+        <div class="poster-frame">
+          <img
+            src="images/raon-poster.jpg"
+            alt="2026 크리스마스 라온방문 포스터"
+            class="poster-img"
+            width="900"
+            height="1200"
+            loading="lazy"
+          />
+        </div>
+        <p class="poster-note">
+          ※ 포스터에 인쇄된 단축 주소는 현재 열리지 않습니다. 후원과 참여 안내는 아래 ‘라온방문 상세 안내’ 페이지를 확인해 주세요.
+        </p>
+        <div class="link-stack" style="margin-top: 12px;">
+          <a
+            href="https://onewayjesuschurch.netlify.app/raon/"
+            class="btn btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            🎄 라온방문 상세 안내 보기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 함께 기도해 주세요 -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">🙌</span> 함께 기도해 주세요</h2>
+      <ol class="prayer-list">
+        <li class="prayer-item">
+          <span class="prayer-num">1</span>
+          <span class="prayer-text">
+            오직예수로교회가 말씀과 성령의 은혜가 끊이지 않는 동두천 복음화의 통로가 되게 하소서.
+          </span>
+        </li>
+        <li class="prayer-item">
+          <span class="prayer-num">2</span>
+          <span class="prayer-text">
+            12월 12일 진행된 교회 김장 가운데 은혜를 주시고, 교회에 꼭 필요한 김치냉장고가 채워지는 손길을 허락하소서.
+          </span>
+        </li>
+        <li class="prayer-item">
+          <span class="prayer-num">3</span>
+          <span class="prayer-text">
+            12월 24일 포천 라온 센터 성탄 예배를 통해 환우분들의 마음에 주님의 위로와 치유가 임하게 하시고, 필요한 모든 재정이 넉넉히 채워지게 하소서.
+          </span>
+        </li>
+      </ol>
+      <p class="message" style="margin-top: 18px; text-align: center;">
+        추운 겨울, 동역자님들의 가정과 일터 위에도<br />
+        임마누엘 주님의 따뜻한 평강이 가득하시기를 기도합니다.<br />
+        올 한 해도 함께해 주셔서 늘 감사하고 축복합니다!
+      </p>
+    </section>
+
+    <!-- 연결 링크 -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">🔗</span> 함께 보기</h2>
+      <div class="link-stack">
+        <a
+          href="https://go.missionfund.org/p73505"
+          class="btn btn-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📖 미션펀드 전체 기도편지 보기
+        </a>
+        <a
+          href="https://onewayjesuschurch.netlify.app/raon/"
+          class="btn btn-secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          🎄 라온방문 상세 안내
+        </a>
+        <a
+          href="https://onewayjesuschurch.netlify.app/"
+          class="btn btn-secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ⛪ 오직예수로교회 홈페이지
+        </a>
+      </div>
+    </section>
+
+    <!-- 후원 계좌 안내 -->
+    <section class="card">
+      <h2 class="card-title"><span class="ico">💝</span> 후원 계좌 안내</h2>
+      <div class="account-box">
+        <div class="bank-name">KB국민은행</div>
+        <div class="account-number">533902-04-056130</div>
+        <div class="account-holder">예금주: 박도균</div>
+        <button
+          type="button"
+          class="btn-copy"
+          data-account="533902-04-056130"
+          data-label="KB국민은행"
+          onclick="copyAccount(this)"
+        >
+          📋 계좌번호 복사
+        </button>
+      </div>
+      <div class="account-box">
+        <div class="bank-name">하나은행</div>
+        <div class="account-number">5679-1026-118307</div>
+        <div class="account-holder">예금주: 박도균</div>
+        <button
+          type="button"
+          class="btn-copy"
+          data-account="5679-1026-118307"
+          data-label="하나은행"
+          onclick="copyAccount(this)"
+        >
+          📋 계좌번호 복사
+        </button>
+      </div>
+    </section>
+
+    <!-- 교회 안내 -->
+    <section class="card church-info">
+      <div class="church-kr">오직예수로교회</div>
+      <div class="church-en">ONLY JESUS CHURCH</div>
+      <p class="address">
+        경기도 동두천시 중앙로7번길 15<br />
+        (송내동 675-1) 팬타월드 4 · 5층
+      </p>
+      <a
+        href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C7%EB%B2%88%EA%B8%B8%2015"
+        class="map-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        📍 지도 보기
+      </a>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+      <div class="church-kr">오직예수로교회</div>
+      <div class="church-en">ONLY JESUS CHURCH</div>
+    </footer>
+  </div>
+
+  <!-- 복사 완료 알림 -->
+  <div id="toast" class="toast" role="status" aria-live="polite">계좌번호가 복사되었습니다</div>
+
+  <script>
+    let toastTimer = null;
+
+    function copyAccount(btn) {
+      const accountText = btn.getAttribute('data-account');
+      const label = btn.getAttribute('data-label') || '';
+
+      function done() {
+        showToast((label ? label + ' ' : '') + '계좌번호가 복사되었습니다');
+      }
+
+      function fallbackCopy() {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = accountText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        done();
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(accountText).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
