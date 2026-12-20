@@ -613,7 +613,7 @@
     // =========================================================
     // 1. 기본 설정 및 샘플 데이터
     // =========================================================
-    const LS_KEY = 'onewayjesus_meta_v2';
+    const LS_KEY = 'onewayjesus_meta_v3';
     const IDB_NAME = 'OneWayJesusChurchDB';
     const IDB_STORE = 'photos';
     const ADMIN_PW = '1234';
@@ -627,25 +627,25 @@
         {
           id: 'b-1',
           date: '2026.12.20 주일예배',
-          title: '오직 예수, 길과 진리와 생명',
-          scripture: '요한복음 14장 1~6절',
-          preacher: '담임목사',
+          title: '보잘것없어 보이는 곳에서 시작되는 영광',
+          scripture: '학개 2장 1-9절',
+          preacher: '박도균 담임목사',
           link: 'https://onewayjesuschurch.netlify.app/',
           orders: [
-            ['예배부름 및 기원', '다함께'],
-            ['신앙고백 (사도신경)', '다함께'],
-            ['찬양과 경배', '찬양팀'],
-            ['대표기도', '담당자'],
-            ['성경봉독 (요 14:1-6)', '인도자'],
-            ['말씀선포: 오직 예수, 길과 진리와 생명', '담임목사'],
-            ['결단찬양 및 봉헌', '다함께'],
-            ['교회소식 및 광고', '인도자'],
-            ['축도', '담임목사']
+            ['묵상기도', '하나님은 영이시니 예배하는 자가 신령과 진정으로 예배할지니라'],
+            ['찬양', '천지에 있는 이름 중 (80장)'],
+            ['사도신경', '다같이'],
+            ['찬양', '내 영혼에 햇빛 비치니 (428장)'],
+            ['대표기도', '박도균 목사'],
+            ['성경봉독', '학개 2장 1-9절'],
+            ['설교', '보잘것없어 보이는 곳에서 시작되는 영광'],
+            ['봉헌', '내게 있는 모든 것을 (50장)'],
+            ['축복기도', '박도균 목사']
           ],
           news: [
-            '오늘 오직예수로교회 주일예배에 오신 모든 성도님들을 주님의 이름으로 환영합니다.',
-            '2027년 1년 성경1독 캠페인이 진행 중입니다. 상단 [성경1독] 버튼으로 매일 함께해 주세요.',
-            '금요기도회(밤 9시)와 나라사랑 호국예배(토 오전 10시)에 기도로 동참해 주시기 바랍니다.'
+            '성탄 예배 안내: 12월 25일(금) 새벽 5시 30분 / 오전 11시 성탄축하예배(성만찬)',
+            '라온 방문: 12월 24일(목) 오후 3시',
+            '새해 신년 예배: 1부 12월 31일(목) 밤 11시 30분 / 2부 2027년 1월 1일(금) 0시'
           ]
         }
       ],
@@ -923,9 +923,9 @@
       if (!b) return;
 
       const ordersHtml = (b.orders || []).map(o => `
-        <div class="flex items-center justify-between py-2.5 border-b border-white/5 last:border-0 text-sm">
-          <span class="text-slate-100 font-medium">${o[0]}</span>
-          <span class="text-emerald-400 text-xs font-bold shrink-0 ml-2">${o[1]}</span>
+        <div class="flex items-start justify-between gap-3 py-2.5 border-b border-white/5 last:border-0 text-sm">
+          <span class="text-slate-100 font-medium shrink-0">${o[0]}</span>
+          <span class="text-emerald-400 text-xs font-bold text-right leading-relaxed min-w-0 break-keep">${o[1]}</span>
         </div>
       `).join('');
 
