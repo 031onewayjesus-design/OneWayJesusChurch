@@ -1,3 +1,4 @@
+// owjc-cms function — Blobs 델타 캐시 갱신용 배포 메모 (2026-12-20: 주보 대표기도 수정)
 import { getStore } from "@netlify/blobs";
 
 const headers = {
