@@ -1,4 +1,3 @@
-// owjc-cms function — Blobs 델타 캐시 갱신용 배포 메모 (2026-12-20: 주보 대표기도 수정)
 import { getStore } from "@netlify/blobs";
 
 const headers = {
@@ -9,14 +8,19 @@ const headers = {
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
 };
 
-const store = getStore({ name: "owjc-cms", consistency: "strong" });
+// 매 요청(invocation)마다 새 클라이언트를 만든다 — Netlify가 호출 시점에
+// NETLIFY_BLOBS_CONTEXT(짧은 수명 토큰)를 다시 주입하므로, 모듈 스코프에 캐시하면
+// 인스턴스가 오래 살 때 "Token expired"(502)가 난다.
+function cmsStore() {
+  return getStore({ name: "owjc-cms", consistency: "strong" });
+}
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers });
 }
 
 async function readContent() {
-  const raw = await store.get("content");
+  const raw = await cmsStore().get("content");
   if (!raw) return {};
   try {
     return JSON.parse(raw);
@@ -26,7 +30,7 @@ async function readContent() {
 }
 
 async function saveContent(data) {
-  await store.setJSON("content", data ?? {});
+  await cmsStore().setJSON("content", data ?? {});
 }
 
 async function getYoutubeTitle(url) {
