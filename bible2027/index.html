@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 신약 성경읽기표</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif KR & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF7F0',
+              200: '#F2ECE0',
+              300: '#E5DCCB',
+            },
+            olive: {
+              50: '#F2F6F3',
+              100: '#E0EAE3',
+              500: '#496E54',
+              600: '#395A42',
+              700: '#2E4A36',
+              800: '#213727',
+            },
+            gold: {
+              100: '#FBF4E4',
+              200: '#F3E2BA',
+              400: '#D6B148',
+              500: '#C59B27',
+              600: '#A37D1A',
+            },
+            terracotta: {
+              100: '#FCECE8',
+              500: '#C76850',
+              600: '#A8503A',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif KR"', 'serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 8px 28px rgba(46, 74, 54, 0.06)',
+            'card': '0 4px 16px rgba(130, 110, 80, 0.08)',
+            'banner': '0 12px 32px rgba(33, 55, 39, 0.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #EFE9DC;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #262E28;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 따뜻한 아이보리 한지/종이 질감 패턴 */
+    .paper-surface {
+      background-color: #FAF7F0;
+      background-image:
+        radial-gradient(rgba(197, 155, 39, 0.07) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(46, 74, 54, 0.04) 0.75px, #FAF7F0 0.75px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* 가로 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 도장 찍히는 애니메이션 */
+    @keyframes stampBounce {
+      0% { transform: scale(0.5) rotate(-14deg); opacity: 0.3; }
+      65% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-stamp {
+      animation: stampBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 탭 전환 애니메이션 */
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel {
+      animation: panelFade 0.24s ease-out;
+    }
+
+    /* 원형 프로그레스 차트 */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#12303f">
+</head>
+<body class="min-h-screen flex justify-center">
+
+  <!-- 반응형 중앙 컨테이너 (모바일 꽉 찬 화면 / PC에서는 단정한 다이어리 프레임) -->
+  <div class="w-full max-w-lg paper-surface min-h-screen shadow-2xl relative flex flex-col pb-24 border-x border-ivory-300/70">
+
+    <!-- ==================== 상단 히어로 배너 (감성 커스텀 SVG 일러스트) ==================== -->
+    <header class="relative overflow-hidden rounded-b-[2.2rem] bg-gradient-to-br from-olive-700 via-olive-600 to-olive-800 text-white pt-6 pb-9 px-6 shadow-banner">
+      <!-- 커스텀 일러스트 SVG: 따스한 햇살, 언덕 위 십자가, 펼쳐진 성경책, 올리브 가지, 날아오르는 비둘기 -->
+      <svg class="absolute inset-0 w-full h-full object-cover pointer-events-none" viewBox="0 0 460 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="morningSun" cx="0.82" cy="0.22" r="0.68">
+            <stop offset="0%" stop-color="#FFF0C2" stop-opacity="0.52"/>
+            <stop offset="45%" stop-color="#C59B27" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#2E4A36" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hillBack" x1="0" y1="160" x2="460" y2="280" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#233B2A" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#1A2E20" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F7E3A8"/>
+            <stop offset="100%" stop-color="#C59B27"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 아침 햇살 광원 -->
+        <rect width="460" height="280" fill="url(#morningSun)"/>
+        <circle cx="378" cy="58" r="28" fill="#FFF3CC" fill-opacity="0.22"/>
+        <circle cx="378" cy="58" r="14" fill="#FFF8E1" fill-opacity="0.38"/>
+
+        <!-- 날아오르는 평화의 비둘기 실루엣 -->
+        <g transform="translate(278, 42) scale(0.75)" opacity="0.78">
+          <path d="M44 26C35 24 27 17 22 9C19 17 13 23 5 25C13 28 20 33 23 41C27 34 34 29 44 26Z" fill="#FFF7DF"/>
+          <path d="M23 23C16 14 7 10 0 11C6 17 11 23 18 26" fill="#F3E2BA" fill-opacity="0.85"/>
+        </g>
+
+        <!-- 잔잔한 언덕 능선 -->
+        <path d="M-20 205C70 172 155 182 245 202C330 220 398 188 480 175V285H-20V205Z" fill="url(#hillBack)"/>
+        <path d="M-10 232C95 218 205 244 315 228C380 218 425 225 470 234V285H-10V232Z" fill="#16261B" fill-opacity="0.65"/>
+
+        <!-- 우측 하단 언덕 위 십자가와 펼쳐진 성경책 -->
+        <g transform="translate(302, 126)">
+          <!-- 십자가 후광 -->
+          <circle cx="68" cy="48" r="52" fill="#FBF4E4" fill-opacity="0.09"/>
+          <!-- 언덕 위 십자가 -->
+          <rect x="65" y="6" width="5.5" height="42" rx="2.75" fill="url(#goldAccent)"/>
+          <rect x="52" y="18" width="31" height="5.5" rx="2.75" fill="url(#goldAccent)"/>
+          <!-- 펼쳐진 성경책 -->
+          <path d="M16 64C35 56 54 58 67.5 67C81 58 100 56 119 64V104C100 96 81 98 67.5 107C54 98 35 96 16 104V64Z" fill="#FAF7F0" fill-opacity="0.96" stroke="#C59B27" stroke-width="1.6"/>
+          <path d="M67.5 67V107" stroke="#C59B27" stroke-width="1.6"/>
+          <!-- 말씀 줄 무늬 -->
+          <path d="M26 74C38 71 50 72 59 76" stroke="#C59B27" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M26 84C38 81 50 82 59 86" stroke="#C59B27" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M109 74C97 71 85 72 76 76" stroke="#C59B27" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M109 84C97 81 85 82 76 86" stroke="#C59B27" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- 붉은 가름끈 -->
+          <path d="M67.5 105L62.5 123L67.5 119L72.5 123L67.5 105Z" fill="#C76850"/>
+        </g>
+
+        <!-- 좌측 상단 올리브 잎사귀 장식 -->
+        <g transform="translate(14, 14)" opacity="0.48">
+          <path d="M4 46C20 30 40 17 64 10" stroke="#F3E2BA" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="23" cy="26" rx="7.5" ry="3.5" transform="rotate(-35 23 26)" fill="#F3E2BA"/>
+          <ellipse cx="41" cy="15" rx="7.5" ry="3.5" transform="rotate(-25 41 15)" fill="#F3E2BA"/>
+          <ellipse cx="32" cy="35" rx="7.5" ry="3.5" transform="rotate(15 32 35)" fill="#F3E2BA"/>
+          <ellipse cx="51" cy="25" rx="7.5" ry="3.5" transform="rotate(20 51 25)" fill="#F3E2BA"/>
+        </g>
+      </svg>
+
+      <!-- 상단 배지 및 내 정보 수정 버튼 -->
+      <div class="relative z-10 flex items-center justify-between mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-gold-100 text-[11px] font-medium border border-white/15">
+          <i class="fa-solid fa-shield-heart text-gold-400"></i> 내 기기 전용 개인 보관함
+        </span>
+        <button onclick="openProfileModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs font-medium text-white border border-white/10">
+          <i class="fa-solid fa-user-pen"></i> 이름·다짐 설정
+        </button>
+      </div>
+
+      <!-- 성도 이름 및 2027 신앙 다짐 -->
+      <div class="relative z-10 pr-28">
+        <p class="text-gold-200 text-xs font-serif tracking-wider mb-1">2027년 신약 1독 은혜 여정</p>
+        <h1 class="text-2xl font-serif font-bold tracking-tight leading-snug text-white">
+          <span id="headerUserName" class="underline decoration-gold-500 decoration-2 underline-offset-4">사랑하는 성도</span>님의<br/>성경읽기표
+        </h1>
+        <p id="headerUserGoal" class="mt-2.5 text-xs text-ivory-200/95 leading-relaxed line-clamp-2 font-light">
+          "주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시 119:105)"
+        </p>
+      </div>
+    </header>
+
+    <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+    <main class="flex-1 px-4 -mt-5 relative z-20 space-y-5">
+
+      <!-- ==================== TAB 1: 나의 현황 ==================== -->
+      <section id="tab-home" class="tab-panel space-y-5">
+
+        <!-- 1. 260일 완독 달성률 & 요약 지표 카드 -->
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-ivory-200">
+          <div class="flex items-center justify-between gap-4">
+            <!-- 원형 프로그레스 차트 -->
+            <div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 110 110">
+                <circle cx="55" cy="55" r="46" stroke="#F2ECE0" stroke-width="10" fill="none" />
+                <circle id="overallProgressRing" class="progress-ring-circle" cx="55" cy="55" r="46" stroke="#2E4A36" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="289.02" stroke-dashoffset="289.02" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span class="text-[11px] text-stone-400 font-medium">1독 달성률</span>
+                <span id="overallPercentText" class="text-xl font-bold text-olive-700 leading-tight mt-0.5">0.0%</span>
+              </div>
+            </div>
+
+            <!-- 3대 핵심 지표 -->
+            <div class="flex-1 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-ivory-200 pb-2">
+                <span class="text-xs text-stone-500 flex items-center gap-1.5">
+                  <i class="fa-solid fa-book-bible text-olive-600"></i> 완독한 일수
+                </span>
+                <span class="text-sm font-bold text-olive-800"><span id="completedDaysCount">0</span> / 260일</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-ivory-200 pb-2">
+                <span class="text-xs text-stone-500 flex items-center gap-1.5">
+                  <i class="fa-solid fa-fire-flame-curved text-terracotta-500"></i> 연속 통독일
+                </span>
+                <span class="text-sm font-bold text-terracotta-600"><span id="streakDaysCount">0</span>일 연속</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-stone-500 flex items-center gap-1.5">
+                  <i class="fa-solid fa-feather-pointed text-gold-500"></i> 묵상 일기
+                </span>
+                <span class="text-sm font-bold text-gold-600"><span id="diaryTotalCount">0</span>편 기록</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 오늘의 말씀 카드 (원클릭 완독 체크 & 묵상 쓰기 바로가기) -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-gold-100 via-ivory-100 to-ivory-200 p-5 border border-gold-400/40 shadow-card">
+          <!-- 은은한 비둘기 배경 워터마크 -->
+          <svg class="absolute -right-3 -bottom-3 w-28 h-28 text-gold-500/15 pointer-events-none" viewBox="0 0 120 120" fill="currentColor">
+            <path d="M96 34c-8 2-15 7-20 14-5-9-15-16-27-17 4 9 3 19-2 27-9-3-19-2-27 3 8 6 18 8 28 6-3 9-9 17-17 22 11 1 22-3 30-10 4 8 11 14 20 17-2-9-1-19 4-27 9 3 19 2 27-3-8-6-18-8-28-6 4-8 8-17 12-26z"/>
+          </svg>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span id="todayCardBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-olive-700 text-gold-100 text-[11px] font-semibold">
+                <i class="fa-solid fa-calendar-day text-gold-400"></i> 2027년 1월 4일 (월) · 1일차
+              </span>
+              <div class="flex items-center gap-1">
+                <button onclick="shiftFocusDay(-1)" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white text-stone-600 flex items-center justify-center text-xs shadow-2xs" title="이전 일차">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="resetFocusToToday()" class="px-2 py-1 rounded-full bg-white/80 hover:bg-white text-olive-700 text-[10px] font-bold shadow-2xs" title="오늘 날짜로 이동">
+                  오늘
+                </button>
+                <button onclick="shiftFocusDay(1)" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white text-stone-600 flex items-center justify-center text-xs shadow-2xs" title="다음 일차">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="my-3">
+              <p class="text-[11px] text-gold-600 font-semibold mb-0.5">오늘 읽을 성경 본문</p>
+              <h2 id="todayCardPassage" class="text-xl font-serif font-bold text-olive-800 leading-snug">
+                마태복음 1장
+              </h2>
+              <p id="todayCardMeta" class="text-xs text-stone-500 mt-1">총 4장 분량 · 구약 율법서</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              <button id="todayCardCheckBtn" onclick="toggleFocusDayComplete()" class="py-2.5 px-3 rounded-2xl bg-olive-700 hover:bg-olive-800 active:scale-[0.98] text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-check"></i> <span>오늘 말씀 완독 체크</span>
+              </button>
+              <button onclick="openDiaryForFocusDay()" class="py-2.5 px-3 rounded-2xl bg-white hover:bg-ivory-50 active:scale-[0.98] text-olive-800 border border-gold-400/50 text-xs font-semibold shadow-2xs transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-nib text-gold-500"></i> <span>묵상 쓰기</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 월별 스탬프 보드 (1월 ~ 12월 전체 한눈에 보기) -->
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-ivory-200">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base font-serif font-bold text-olive-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-stamp text-gold-500"></i> 2027년 월별 은혜 스탬프 보드
+              </h3>
+              <p class="text-xs text-stone-400 mt-0.5">월을 누르면 해당 월의 읽기표로 바로 이동합니다</p>
+            </div>
+            <button onclick="openShareCardModal('progress')" class="px-3 py-1.5 rounded-xl bg-gold-100 hover:bg-gold-200/70 text-gold-600 text-xs font-semibold transition flex items-center gap-1">
+              <i class="fa-solid fa-image"></i> 인증카드
+            </button>
+          </div>
+
+          <!-- 1월~12월 12개 미니 스탬프 보드 그리드 -->
+          <div id="monthlyStampBoard" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3">
+            <!-- JS로 1월~12월 동적 생성 -->
+          </div>
+        </div>
+
+        <!-- 바로가기 링크 -->
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-ivory-200 space-y-2">
+          <h3 class="text-sm font-serif font-bold text-olive-800">바로가기</h3>
+          <a href="https://www.youtube.com/watch?v=tanJ7F3Bc_4" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-2xl bg-ivory-50 hover:bg-ivory-100 border border-ivory-200 text-xs font-semibold text-stone-700"><i class="fa-brands fa-youtube text-terracotta-600"></i> 리딩지저스 성경읽기</a>
+          <a href="https://www.soundbread.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-2xl bg-ivory-50 hover:bg-ivory-100 border border-ivory-200 text-xs font-semibold text-stone-700"><i class="fa-solid fa-music text-gold-500"></i> 성경읽기 어플 설치 (성경본문, 오디오성경)</a>
+          <a href="https://onewayjesuschurch.netlify.app/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-2xl bg-ivory-50 hover:bg-ivory-100 border border-ivory-200 text-xs font-semibold text-stone-700"><i class="fa-solid fa-church text-olive-700"></i> 오직예수로교회 홈페이지</a>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 신약 읽기표 ==================== -->
+      <section id="tab-plan" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-ivory-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-serif font-bold text-olive-800">2027 신약 성경읽기표</h2>
+              <p class="text-xs text-stone-500 mt-0.5">마태복음부터 요한계시록까지 260장 완독 여정</p>
+            </div>
+          </div>
+
+          <!-- 1월 ~ 12월 가로 스크롤 월 선택 탭 -->
+          <div id="monthTabStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <!-- JS로 1월~12월 버튼 동적 생성 -->
+          </div>
+
+          <!-- 선택된 월의 달성률 프로그레스 바 -->
+          <div class="p-3.5 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span id="selectedMonthLabel" class="font-serif font-bold text-olive-800">2027년 1월 통독 현황</span>
+              <span id="selectedMonthProgressText" class="font-bold text-olive-700">0 / 31일 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-ivory-300/70 rounded-full overflow-hidden">
+              <div id="selectedMonthProgressBar" class="h-full bg-gradient-to-r from-olive-600 to-gold-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- 검색 및 미완료 필터 -->
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+              <input type="text" id="planSearchInput" oninput="renderPlanList()" placeholder="성경 권명 또는 일차 검색 (예: 시편, 100일)" class="w-full pl-8 pr-3 py-2 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-stone-800 focus:outline-none focus:border-olive-600" />
+            </div>
+            <button id="onlyTodoToggleBtn" onclick="toggleOnlyTodoFilter()" class="flex-shrink-0 px-3 py-2 rounded-xl bg-ivory-100 border border-ivory-300 text-stone-600 text-xs font-medium transition">
+              미완료만
+            </button>
+          </div>
+
+          <!-- 일차별 성경읽기 리스트 -->
+          <div id="planListContainer" class="space-y-2.5">
+            <!-- JS로 동적 렌더링 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: 묵상 일기 ==================== -->
+      <section id="tab-diary" class="tab-panel hidden space-y-5">
+
+        <!-- 묵상 작성 및 수정 폼 -->
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-ivory-200">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-serif font-bold text-olive-800 flex items-center gap-2">
+              <i class="fa-solid fa-book-open text-olive-600"></i>
+              <span id="diaryFormHeading">오늘의 은혜 묵상 쓰기</span>
+            </h2>
+            <button id="cancelDiaryEditBtn" onclick="resetDiaryForm()" class="hidden text-xs text-stone-400 hover:text-stone-600 underline">
+              수정 취소
+            </button>
+          </div>
+
+          <form id="diaryForm" onsubmit="handleSaveDiary(event)" class="space-y-3.5">
+            <input type="hidden" id="editingDiaryId" value="" />
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">묵상 날짜</label>
+                <input type="date" id="diaryDateInput" required class="w-full px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-stone-800 focus:outline-none focus:border-olive-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">오늘의 성경 본문</label>
+                <input type="text" id="diaryPassageInput" placeholder="예: 마태복음 1장" required class="w-full px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-stone-800 focus:outline-none focus:border-olive-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">
+                <i class="fa-solid fa-quote-left text-gold-500 mr-1"></i>마음에 닿은 한 구절 (One Verse)
+              </label>
+              <input type="text" id="diaryVerseInput" placeholder="오늘 가장 깊이 다가온 말씀 구절을 적어보세요" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs font-serif text-stone-800 focus:outline-none focus:border-olive-600" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">
+                <i class="fa-solid fa-pen-fancy text-olive-600 mr-1"></i>오늘의 묵상과 삶의 적용
+              </label>
+              <textarea id="diaryReflectionInput" rows="3" placeholder="말씀을 통해 주신 깨달음과 오늘 삶에서 순종할 한 가지를 기록해 보세요." required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-stone-800 leading-relaxed focus:outline-none focus:border-olive-600"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">
+                <i class="fa-solid fa-hands-praying text-terracotta-500 mr-1"></i>나의 기도제목
+              </label>
+              <input type="text" id="diaryPrayerInput" placeholder="주님께 올려드리는 고백과 기도를 적어보세요" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-stone-800 focus:outline-none focus:border-olive-600" />
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 active:scale-[0.99] text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-heart text-gold-400"></i> <span id="diarySubmitLabel">은혜의 묵상 저장하기</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- 저장된 묵상 일기 목록 -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-serif font-bold text-olive-800">나의 묵상 보관함 (<span id="diaryArchiveCount">0</span>편)</h3>
+            <span class="text-[11px] text-stone-400">엽서 아이콘을 눌러 이미지로 저장 가능</span>
+          </div>
+          <div id="diaryArchiveContainer" class="space-y-3">
+            <!-- JS로 동적 렌더링 -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 4: 은혜카드 · 백업 ==================== -->
+      <section id="tab-tools" class="tab-panel hidden space-y-5">
+
+        <!-- 1. 감성 은혜 이미지 카드 생성기 -->
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-ivory-200 space-y-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-600 flex items-center justify-center flex-shrink-0 text-xl border border-gold-200">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-serif font-bold text-olive-800">은혜 엽서 이미지 카드 만들기</h2>
+              <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+                나의 2027년 신약 1독 진행 현황이나 마음에 새긴 묵상 구절을 예쁜 엽서 이미지(.png)로 저장해 가족·목장 식구들과 나누어 보세요.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="openShareCardModal('progress')" class="py-3.5 px-3 rounded-2xl bg-olive-50 hover:bg-olive-100 border border-olive-600/20 text-olive-800 text-xs font-semibold flex flex-col items-center gap-1.5 transition">
+              <i class="fa-solid fa-award text-xl text-olive-700"></i>
+              <span>신약 통독 현황 카드</span>
+            </button>
+            <button onclick="openShareCardModal('verse')" class="py-3.5 px-3 rounded-2xl bg-gold-100/80 hover:bg-gold-100 border border-gold-500/30 text-gold-600 text-xs font-semibold flex flex-col items-center gap-1.5 transition">
+              <i class="fa-solid fa-quote-right text-xl text-gold-500"></i>
+              <span>나의 묵상 구절 엽서</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. 기기 전용 보관 안내 및 JSON 백업/복원 -->
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-ivory-200 space-y-4">
+          <div>
+            <h2 class="text-base font-serif font-bold text-olive-800 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-olive-700"></i> 개인 데이터 백업 및 기기 이전
+            </h2>
+            <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+              모든 체크와 묵상은 외부 서버에 전송되지 않고 <b>성도님의 현재 스마트폰/PC 브라우저</b>에만 안전하게 보관됩니다. 휴대폰을 교체하실 때는 아래 백업 파일로 기록을 옮기실 수 있습니다.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button onclick="exportJsonBackup()" class="w-full py-3.5 px-4 rounded-2xl bg-ivory-100 hover:bg-ivory-200 text-stone-800 text-xs font-semibold flex items-center justify-between transition border border-ivory-200">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-file-arrow-down text-olive-700 text-sm"></i> 내 성경읽기 백업 파일 내보내기 (.json)
+              </span>
+              <i class="fa-solid fa-chevron-right text-stone-400"></i>
+            </button>
+
+            <label class="w-full py-3.5 px-4 rounded-2xl bg-ivory-100 hover:bg-ivory-200 text-stone-800 text-xs font-semibold flex items-center justify-between transition border border-ivory-200 cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-file-arrow-up text-gold-600 text-sm"></i> 백업 파일 불러오기 (데이터 복원)
+              </span>
+              <i class="fa-solid fa-chevron-right text-stone-400"></i>
+              <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden" />
+            </label>
+
+            <button onclick="openResetModal()" class="w-full py-3 px-4 rounded-2xl bg-terracotta-100/60 hover:bg-terracotta-100 text-terracotta-600 text-xs font-semibold flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-rotate-left"></i> 새 출발하기 (전체 기록 초기화)
+              </span>
+              <i class="fa-solid fa-chevron-right text-terracotta-500/60"></i>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ==================== 하단 고정 네비게이션 바 ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg bg-white/95 backdrop-blur-md border-t border-ivory-300 px-2 py-2 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-olive-700 font-bold transition">
+          <i class="fa-solid fa-house text-base mb-1"></i>
+          <span class="text-[11px]">나의 현황</span>
+        </button>
+        <button onclick="switchTab('plan')" id="nav-plan" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-stone-400 hover:text-olive-700 font-medium transition">
+          <i class="fa-solid fa-calendar-check text-base mb-1"></i>
+          <span class="text-[11px]">신약 읽기표</span>
+        </button>
+        <button onclick="switchTab('diary')" id="nav-diary" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-stone-400 hover:text-olive-700 font-medium transition">
+          <i class="fa-solid fa-book-open-reader text-base mb-1"></i>
+          <span class="text-[11px]">묵상 일기</span>
+        </button>
+        <button onclick="switchTab('tools')" id="nav-tools" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-stone-400 hover:text-olive-700 font-medium transition">
+          <i class="fa-solid fa-gift text-base mb-1"></i>
+          <span class="text-[11px]">은혜카드·백업</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==================== MODAL 1: 이름 및 신앙 다짐 설정 ==================== -->
+  <div id="profileModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-ivory-50 w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-ivory-300 animate-stamp">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-serif font-bold text-olive-800">나의 성경읽기 프로필 설정</h3>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-ivory-200 text-stone-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="handleSaveProfile(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">성도님 성함 (또는 직분)</label>
+          <input type="text" id="profileNameInput" placeholder="예: 김은혜 집사" maxlength="20" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-300 text-sm text-stone-800 focus:outline-none focus:border-olive-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">2027년 나의 신앙 다짐 / 붙잡는 말씀</label>
+          <textarea id="profileGoalInput" rows="2" maxlength="90" placeholder="예: 매일 아침 주님의 말씀으로 하루를 열겠습니다." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-300 text-xs text-stone-800 focus:outline-none focus:border-olive-600"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-semibold text-sm shadow-md transition">
+          저장하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: 은혜 이미지 카드 Canvas 미리보기 & 저장 ==================== -->
+  <div id="shareCardModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-ivory-50 w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-ivory-300 flex flex-col items-center">
+      <div class="w-full flex items-center justify-between mb-3">
+        <h3 class="text-base font-serif font-bold text-olive-800">은혜 엽서 카드 미리보기</h3>
+        <button onclick="closeShareCardModal()" class="w-8 h-8 rounded-full bg-ivory-200 text-stone-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="w-full rounded-2xl overflow-hidden shadow-lg border border-ivory-300 bg-white">
+        <canvas id="graceCardCanvas" width="800" height="1000" class="w-full h-auto block"></canvas>
+      </div>
+
+      <p class="text-[11px] text-stone-500 mt-2.5 text-center">
+        아래 버튼을 눌러 스마트폰 갤러리에 저장하거나 소중한 분께 공유하세요.
+      </p>
+
+      <div class="w-full grid grid-cols-2 gap-2.5 mt-3">
+        <button onclick="downloadGraceCardPng()" class="py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-download"></i> PNG 이미지 저장
+        </button>
+        <button onclick="shareGraceCardSystem()" class="py-3 rounded-2xl bg-gold-500 hover:bg-gold-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-share-nodes"></i> 바로 공유하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: 전체 초기화 확인 모달 ==================== -->
+  <div id="resetConfirmModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-terracotta-100 text-terracotta-600 mx-auto flex items-center justify-center text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div>
+        <h3 class="text-base font-serif font-bold text-stone-800">모든 기록을 초기화할까요?</h3>
+        <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">
+          체크하신 260일 완독 기록과 작성하신 모든 묵상 일기가 삭제됩니다. 필요하시면 먼저 백업 파일을 저장해 주세요.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeResetModal()" class="py-2.5 rounded-xl bg-ivory-200 text-stone-700 text-xs font-semibold">취소</button>
+        <button onclick="executeResetAll()" class="py-2.5 rounded-xl bg-terracotta-600 text-white text-xs font-semibold">초기화 실행</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상단 토스트 알림 -->
+  <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="px-4 py-2.5 rounded-full bg-olive-800/95 text-white text-xs font-medium shadow-xl flex items-center gap-2 border border-white/10">
+      <i class="fa-solid fa-circle-check text-gold-400"></i>
+      <span id="toastText">저장되었습니다.</span>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. 성경 66권 (총 1,189장) 메타 데이터 ====================
+    const BIBLE_BOOKS = [
+      // 구약 39권 (929장)
+      { name: "창세기", chapters: 50, testament: "구약" },
+      { name: "출애굽기", chapters: 40, testament: "구약" },
+      { name: "레위기", chapters: 27, testament: "구약" },
+      { name: "민수기", chapters: 36, testament: "구약" },
+      { name: "신명기", chapters: 34, testament: "구약" },
+      { name: "여호수아", chapters: 24, testament: "구약" },
+      { name: "사사기", chapters: 21, testament: "구약" },
+      { name: "룻기", chapters: 4, testament: "구약" },
+      { name: "사무엘상", chapters: 31, testament: "구약" },
+      { name: "사무엘하", chapters: 24, testament: "구약" },
+      { name: "열왕기상", chapters: 22, testament: "구약" },
+      { name: "열왕기하", chapters: 25, testament: "구약" },
+      { name: "역대상", chapters: 29, testament: "구약" },
+      { name: "역대하", chapters: 36, testament: "구약" },
+      { name: "에스라", chapters: 10, testament: "구약" },
+      { name: "느헤미야", chapters: 13, testament: "구약" },
+      { name: "에스더", chapters: 10, testament: "구약" },
+      { name: "욥기", chapters: 42, testament: "구약" },
+      { name: "시편", chapters: 150, testament: "구약" },
+      { name: "잠언", chapters: 31, testament: "구약" },
+      { name: "전도서", chapters: 12, testament: "구약" },
+      { name: "아가", chapters: 8, testament: "구약" },
+      { name: "이사야", chapters: 66, testament: "구약" },
+      { name: "예레미야", chapters: 52, testament: "구약" },
+      { name: "예레미야애가", chapters: 5, testament: "구약" },
+      { name: "에스겔", chapters: 48, testament: "구약" },
+      { name: "다니엘", chapters: 12, testament: "구약" },
+      { name: "호세아", chapters: 14, testament: "구약" },
+      { name: "요엘", chapters: 3, testament: "구약" },
+      { name: "아모스", chapters: 9, testament: "구약" },
+      { name: "오바댜", chapters: 1, testament: "구약" },
+      { name: "요나", chapters: 4, testament: "구약" },
+      { name: "미가", chapters: 7, testament: "구약" },
+      { name: "나훔", chapters: 3, testament: "구약" },
+      { name: "하박국", chapters: 3, testament: "구약" },
+      { name: "스바냐", chapters: 3, testament: "구약" },
+      { name: "학개", chapters: 2, testament: "구약" },
+      { name: "스가랴", chapters: 14, testament: "구약" },
+      { name: "말라기", chapters: 4, testament: "구약" },
+      // 신약 27권 (260장)
+      { name: "마태복음", chapters: 28, testament: "신약" },
+      { name: "마가복음", chapters: 16, testament: "신약" },
+      { name: "누가복음", chapters: 24, testament: "신약" },
+      { name: "요한복음", chapters: 21, testament: "신약" },
+      { name: "사도행전", chapters: 28, testament: "신약" },
+      { name: "로마서", chapters: 16, testament: "신약" },
+      { name: "고린도전서", chapters: 16, testament: "신약" },
+      { name: "고린도후서", chapters: 13, testament: "신약" },
+      { name: "갈라디아서", chapters: 6, testament: "신약" },
+      { name: "에베소서", chapters: 6, testament: "신약" },
+      { name: "빌립보서", chapters: 4, testament: "신약" },
+      { name: "골로새서", chapters: 4, testament: "신약" },
+      { name: "데살로니가전서", chapters: 5, testament: "신약" },
+      { name: "데살로니가후서", chapters: 3, testament: "신약" },
+      { name: "디모데전서", chapters: 6, testament: "신약" },
+      { name: "디모데후서", chapters: 4, testament: "신약" },
+      { name: "디도서", chapters: 3, testament: "신약" },
+      { name: "빌레몬서", chapters: 1, testament: "신약" },
+      { name: "히브리서", chapters: 13, testament: "신약" },
+      { name: "야고보서", chapters: 5, testament: "신약" },
+      { name: "베드로전서", chapters: 5, testament: "신약" },
+      { name: "베드로후서", chapters: 3, testament: "신약" },
+      { name: "요한일서", chapters: 5, testament: "신약" },
+      { name: "요한이서", chapters: 1, testament: "신약" },
+      { name: "요한삼서", chapters: 1, testament: "신약" },
+      { name: "유다서", chapters: 1, testament: "신약" },
+      { name: "요한계시록", chapters: 22, testament: "신약" }
+    ];
+
+    const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+    // 2027 신약 읽기표: 마태복음~요한계시록 260장, 월~금 하루 1장 (52주)
+    const REST_AFTER = [];
+
+    function build2027ReadingPlan() {
+      const plan = [];
+      const monday = new Date(2027, 0, 4); // 1주차 시작 (월)
+      const chapters = [];
+      BIBLE_BOOKS.filter(b => b.testament === "신약").forEach(book => {
+        for (let c = 1; c <= book.chapters; c++) chapters.push({ book: book.name, chapter: c });
+      });
+
+      chapters.forEach((ch, i) => {
+        const week = Math.floor(i / 5) + 1;
+        const d = i % 5;
+        const date = new Date(monday);
+        date.setDate(monday.getDate() + (week - 1) * 7 + d);
+        const month = date.getMonth() + 1;
+        const dayOfMonth = date.getDate();
+        const weekday = WEEKDAYS_KO[date.getDay()];
+        plan.push({
+          day: i + 1,
+          week,
+          weekDay: d + 1,
+          lecture: ch.book,
+          year: 2027,
+          month,
+          dayOfMonth,
+          weekday,
+          isoDate: `2027-${String(month).padStart(2, "0")}-${String(dayOfMonth).padStart(2, "0")}`,
+          dateLabel: `${month}/${dayOfMonth}(${weekday})`,
+          fullDateLabel: `2027년 ${month}월 ${dayOfMonth}일 (${weekday})`,
+          passage: `${ch.book} ${ch.chapter}장`,
+          chapterCount: 1,
+          testamentLabel: "신약"
+        });
+      });
+      return plan;
+    }
+
+    const PLAN_2027 = build2027ReadingPlan();
+
+    // ==================== 2. 개인 기기 전용 상태 관리 (localStorage) ====================
+    const STORAGE_KEY = "grace_bible_diary_2027_v1";
+
+    let appState = {
+      userName: "사랑하는 성도",
+      userGoal: "주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시 119:105)",
+      planVersion: "nt260",
+      completedDays: [], // 완료한 day 번호 배열 (1 ~ 260)
+      diaries: [] // { id, date, passage, verse, reflection, prayer }
+    };
+
+    let focusDayNumber = 1; // 홈 탭 '오늘의 말씀 카드'에서 보고 있는 일차 (1~260)
+    let selectedMonth = 1;  // 읽기표 탭에서 선택된 월 (1~12)
+    let onlyTodoFilter = false;
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            userName: parsed.userName || "사랑하는 성도",
+            userGoal: parsed.userGoal ?? appState.userGoal,
+            planVersion: "nt260",
+            completedDays: parsed.planVersion === "nt260" && Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
+            diaries: Array.isArray(parsed.diaries) ? parsed.diaries : []
+          };
+        }
+      } catch (e) {
+        console.error("로컬 저장소 불러오기 오류:", e);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("브라우저 저장 공간이 부족하여 기록을 저장하지 못했습니다.");
+      }
+    }
+
+    /**
+     * 오늘 날짜가 2027년이면 해당 일차를, 아니면 다음 읽을 일차(또는 1일차)를 반환합니다.
+     */
+    function detectInitialFocusDay() {
+      const now = new Date();
+      if (now.getFullYear() === 2027) {
+        const iso = `2027-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        const found = PLAN_2027.find(p => p.isoDate >= iso);
+        if (found) return found.day;
+      }
+      // 2027년이 아닐 경우: 아직 완료하지 않은 첫 번째 일차 또는 1일차
+      const nextTodo = PLAN_2027.find(p => !appState.completedDays.includes(p.day));
+      return nextTodo ? nextTodo.day : 1;
+    }
+
+    // ==================== 3. 전체 화면 렌더링 ====================
+    function renderAll() {
+      renderHeaderProfile();
+      renderHomeStats();
+      renderTodayFocusCard();
+      renderMonthlyStampBoard();
+      renderMonthTabStrip();
+      renderPlanList();
+      renderDiaryArchive();
+    }
+
+    function renderHeaderProfile() {
+      document.getElementById("headerUserName").textContent = appState.userName || "사랑하는 성도";
+      document.getElementById("headerUserGoal").textContent = appState.userGoal ? `"${appState.userGoal}"` : "";
+    }
+
+    function renderHomeStats() {
+      const total = PLAN_2027.length;
+      const done = appState.completedDays.length;
+      const percent = ((done / total) * 100).toFixed(1);
+
+      const circumference = 289.02;
+      const offset = circumference - (done / total) * circumference;
+
+      document.getElementById("overallProgressRing").style.strokeDashoffset = offset;
+      document.getElementById("overallPercentText").textContent = `${percent}%`;
+      document.getElementById("completedDaysCount").textContent = done;
+      document.getElementById("diaryTotalCount").textContent = appState.diaries.length;
+
+      // 최장 연속 통독일(스트릭) 계산
+      const sorted = [...appState.completedDays].sort((a, b) => a - b);
+      let maxStreak = 0;
+      let curStreak = 0;
+      for (let i = 0; i < sorted.length; i++) {
+        if (i === 0 || sorted[i] === sorted[i - 1] + 1) {
+          curStreak++;
+        } else {
+          curStreak = 1;
+        }
+        if (curStreak > maxStreak) maxStreak = curStreak;
+      }
+      document.getElementById("streakDaysCount").textContent = maxStreak;
+    }
+
+    function renderTodayFocusCard() {
+      const item = PLAN_2027[focusDayNumber - 1] || PLAN_2027[0];
+      const isDone = appState.completedDays.includes(item.day);
+
+      document.getElementById("todayCardBadge").innerHTML = `
+        <i class="fa-solid fa-calendar-day text-gold-400"></i> ${item.fullDateLabel} · ${item.day}일차
+      `;
+      document.getElementById("todayCardPassage").textContent = item.passage;
+      document.getElementById("todayCardMeta").textContent = `${item.week}주 ${item.weekDay}일차 · ${item.lecture}`;
+
+      const checkBtn = document.getElementById("todayCardCheckBtn");
+      if (isDone) {
+        checkBtn.className = "py-2.5 px-3 rounded-2xl bg-gold-500 hover:bg-gold-600 active:scale-[0.98] text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5";
+        checkBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>완독 완료됨 (취소)</span>`;
+      } else {
+        checkBtn.className = "py-2.5 px-3 rounded-2xl bg-olive-700 hover:bg-olive-800 active:scale-[0.98] text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5";
+        checkBtn.innerHTML = `<i class="fa-solid fa-check"></i> <span>오늘 말씀 완독 체크</span>`;
+      }
+    }
+
+    function renderMonthlyStampBoard() {
+      const container = document.getElementById("monthlyStampBoard");
+      container.innerHTML = "";
+
+      for (let m = 1; m <= 12; m++) {
+        const monthItems = PLAN_2027.filter(p => p.month === m);
+        const doneCount = monthItems.filter(p => appState.completedDays.includes(p.day)).length;
+        const totalCount = monthItems.length;
+        const isAllDone = doneCount === totalCount;
+        const pct = Math.round((doneCount / totalCount) * 100);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => {
+          selectedMonth = m;
+          switchTab("plan");
+        };
+
+        card.className = `p-3 rounded-2xl border text-left transition active:scale-[0.98] flex flex-col justify-between gap-2 ${
+          isAllDone
+            ? "bg-gradient-to-br from-olive-700 to-olive-800 text-white border-gold-500 shadow-sm"
+            : doneCount > 0
+            ? "bg-ivory-50 hover:bg-ivory-100 border-olive-600/30 text-stone-800"
+            : "bg-ivory-50/60 hover:bg-ivory-100 border-ivory-200 text-stone-600"
+        }`;
+
+        // 해당 월의 일수만큼 미니 도트/스탬프 표시
+        const dotsHtml = monthItems
+          .map(p => {
+            const checked = appState.completedDays.includes(p.day);
+            if (isAllDone) {
+              return `<span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>`;
+            }
+            return `<span class="w-1.5 h-1.5 rounded-full ${checked ? "bg-olive-700" : "bg-ivory-300"}"></span>`;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-serif font-bold ${isAllDone ? "text-gold-200" : "text-olive-800"}">${m}월</span>
+            <span class="text-[10px] font-semibold ${isAllDone ? "text-gold-400" : "text-stone-400"}">
+              ${isAllDone ? '<i class="fa-solid fa-crown"></i> 완독' : `${doneCount}/${totalCount}일`}
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1 my-0.5">
+            ${dotsHtml}
+          </div>
+          <div class="w-full h-1 rounded-full ${isAllDone ? "bg-white/20" : "bg-ivory-200"} overflow-hidden">
+            <div class="h-full ${isAllDone ? "bg-gold-400" : "bg-olive-600"} rounded-full" style="width: ${pct}%"></div>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function renderMonthTabStrip() {
+      const strip = document.getElementById("monthTabStrip");
+      strip.innerHTML = "";
+
+      for (let m = 1; m <= 12; m++) {
+        const isSelected = m === selectedMonth;
+        const monthItems = PLAN_2027.filter(p => p.month === m);
+        const isAllDone = monthItems.every(p => appState.completedDays.includes(p.day));
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => {
+          selectedMonth = m;
+          renderMonthTabStrip();
+          renderPlanList();
+        };
+
+        btn.className = `flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1 ${
+          isSelected
+            ? "bg-olive-700 text-white shadow-xs"
+            : "bg-ivory-100 hover:bg-ivory-200 text-stone-600"
+        }`;
+        btn.innerHTML = `
+          <span>${m}월</span>
+          ${isAllDone ? '<i class="fa-solid fa-circle-check text-gold-400 text-[10px]"></i>' : ""}
+        `;
+        strip.appendChild(btn);
+      }
+    }
+
+    function renderPlanList() {
+      const container = document.getElementById("planListContainer");
+      const searchQuery = document.getElementById("planSearchInput").value.trim().toLowerCase();
+
+      const monthItems = PLAN_2027.filter(p => p.month === selectedMonth);
+      const doneInMonth = monthItems.filter(p => appState.completedDays.includes(p.day)).length;
+      const pct = Math.round((doneInMonth / monthItems.length) * 100);
+
+      document.getElementById("selectedMonthLabel").textContent = `2027년 ${selectedMonth}월 통독 현황`;
+      document.getElementById("selectedMonthProgressText").textContent = `${doneInMonth} / ${monthItems.length}일 (${pct}%)`;
+      document.getElementById("selectedMonthProgressBar").style.width = `${pct}%`;
+
+      // 검색어가 있으면 365일 전체에서 검색, 없으면 선택된 월 표시
+      let targetItems = searchQuery
+        ? PLAN_2027.filter(
+            p =>
+              p.passage.toLowerCase().includes(searchQuery) ||
+              `${p.day}일`.includes(searchQuery) ||
+              p.dateLabel.includes(searchQuery)
+          )
+        : monthItems;
+
+      if (onlyTodoFilter) {
+        targetItems = targetItems.filter(p => !appState.completedDays.includes(p.day));
+      }
+
+      if (targetItems.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-stone-400 text-xs">
+            조건에 맞는 읽기표 일정이 없습니다.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+      targetItems.forEach(item => {
+        const isDone = appState.completedDays.includes(item.day);
+        const hasDiary = appState.diaries.some(d => d.passage === item.passage || d.date === item.isoDate);
+
+        const row = document.createElement("div");
+        row.className = `p-3.5 rounded-2xl border transition flex items-center justify-between gap-2.5 ${
+          isDone
+            ? "bg-olive-50/80 border-olive-600/30"
+            : "bg-ivory-50/70 border-ivory-200 hover:border-gold-400/60"
+        }`;
+
+        row.innerHTML = `
+          <button type="button" onclick="toggleDayComplete(${item.day})" class="flex items-center gap-3 text-left flex-1 min-w-0">
+            <div class="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center font-bold text-xs transition ${
+              isDone
+                ? "bg-olive-700 text-white shadow-2xs animate-stamp"
+                : "bg-white text-stone-500 border border-ivory-300"
+            }">
+              ${isDone ? '<i class="fa-solid fa-check text-sm text-gold-400"></i>' : `${item.dayOfMonth}`}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-semibold ${isDone ? "text-olive-700" : "text-gold-600"}">
+                  ${item.dateLabel}
+                </span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-ivory-200/80 text-stone-500 font-medium">
+                  ${item.day}일차
+                </span>
+              </div>
+              <p class="text-sm font-serif font-bold mt-0.5 truncate ${
+                isDone ? "text-olive-800 line-through decoration-olive-600/40" : "text-stone-800"
+              }">
+                ${item.passage}
+              </p>
+            </div>
+          </button>
+
+          <button type="button" onclick="openDiaryWithPlan(${item.day})" class="flex-shrink-0 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition flex items-center gap-1 ${
+            hasDiary
+              ? "bg-gold-100 border-gold-400/50 text-gold-600"
+              : "bg-white hover:bg-gold-100/60 border-ivory-300 text-stone-600"
+          }" title="묵상 작성/보기">
+            <i class="fa-solid ${hasDiary ? "fa-book-open" : "fa-pen"}"></i>
+            <span>${hasDiary ? "묵상완료" : "묵상"}</span>
+          </button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderDiaryArchive() {
+      const container = document.getElementById("diaryArchiveContainer");
+      document.getElementById("diaryArchiveCount").textContent = appState.diaries.length;
+
+      if (appState.diaries.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white/80 rounded-3xl p-8 text-center border border-dashed border-ivory-300 space-y-2">
+            <i class="fa-solid fa-feather-pointed text-2xl text-gold-500/70"></i>
+            <p class="text-xs text-stone-600 font-medium">아직 작성된 묵상 일기가 없습니다.</p>
+            <p class="text-[11px] text-stone-400">오늘 읽은 말씀 중 마음에 와닿은 구절을 첫 일기로 남겨보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+      const sorted = [...appState.diaries].sort((a, b) => b.date.localeCompare(a.date));
+
+      sorted.forEach(entry => {
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-3xl p-5 shadow-card border border-ivory-200 space-y-3";
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b border-ivory-200 pb-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-olive-50 text-olive-800 text-[11px] font-bold">${escapeHtml(entry.passage)}</span>
+              <span class="text-[11px] text-stone-400">${escapeHtml(entry.date)}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="openShareCardModal('diary', '${entry.id}')" class="p-1.5 text-gold-600 hover:bg-gold-100 rounded-lg text-xs" title="은혜 엽서 카드로 저장">
+                <i class="fa-solid fa-image"></i>
+              </button>
+              <button onclick="startEditDiary('${entry.id}')" class="p-1.5 text-stone-400 hover:text-olive-700 rounded-lg text-xs" title="수정">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button onclick="deleteDiary('${entry.id}')" class="p-1.5 text-stone-400 hover:text-terracotta-600 rounded-lg text-xs" title="삭제">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+
+          <blockquote class="p-3 rounded-2xl bg-ivory-100 border-l-4 border-gold-500 font-serif text-xs text-stone-800 font-bold leading-relaxed">
+            "${escapeHtml(entry.verse)}"
+          </blockquote>
+
+          <p class="text-xs text-stone-700 leading-relaxed whitespace-pre-line">${escapeHtml(entry.reflection)}</p>
+
+          ${
+            entry.prayer
+              ? `<div class="pt-2 border-t border-ivory-200/80 flex items-start gap-2 text-[11px] text-terracotta-600">
+                  <i class="fa-solid fa-hands-praying mt-0.5"></i>
+                  <span>${escapeHtml(entry.prayer)}</span>
+                </div>`
+              : ""
+          }
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== 4. 인터랙션 및 탭 전환 ====================
+    function toggleDayComplete(dayNumber) {
+      const idx = appState.completedDays.indexOf(dayNumber);
+      const item = PLAN_2027[dayNumber - 1];
+
+      if (idx > -1) {
+        appState.completedDays.splice(idx, 1);
+        showToast(`${item.dateLabel} (${dayNumber}일차) 체크가 해제되었습니다.`);
+      } else {
+        appState.completedDays.push(dayNumber);
+        showToast(`✨ ${item.dateLabel} 말씀 완독을 축하합니다!`);
+      }
+
+      saveAppState();
+      renderHomeStats();
+      renderTodayFocusCard();
+      renderMonthlyStampBoard();
+      renderMonthTabStrip();
+      renderPlanList();
+    }
+
+    function toggleFocusDayComplete() {
+      toggleDayComplete(focusDayNumber);
+    }
+
+    function shiftFocusDay(delta) {
+      focusDayNumber = Math.min(PLAN_2027.length, Math.max(1, focusDayNumber + delta));
+      renderTodayFocusCard();
+    }
+
+    function resetFocusToToday() {
+      focusDayNumber = detectInitialFocusDay();
+      renderTodayFocusCard();
+      showToast("현재 진도 날짜로 이동했습니다.");
+    }
+
+    function openDiaryForFocusDay() {
+      openDiaryWithPlan(focusDayNumber);
+    }
+
+    function openDiaryWithPlan(dayNumber) {
+      const item = PLAN_2027[dayNumber - 1];
+      if (!item) return;
+
+      resetDiaryForm();
+      document.getElementById("diaryDateInput").value = item.isoDate;
+      document.getElementById("diaryPassageInput").value = item.passage;
+      switchTab("diary");
+      setTimeout(() => document.getElementById("diaryVerseInput").focus(), 200);
+    }
+
+    function toggleOnlyTodoFilter() {
+      onlyTodoFilter = !onlyTodoFilter;
+      const btn = document.getElementById("onlyTodoToggleBtn");
+      if (onlyTodoFilter) {
+        btn.className = "flex-shrink-0 px-3 py-2 rounded-xl bg-olive-700 text-white text-xs font-semibold transition";
+      } else {
+        btn.className = "flex-shrink-0 px-3 py-2 rounded-xl bg-ivory-100 border border-ivory-300 text-stone-600 text-xs font-medium transition";
+      }
+      renderPlanList();
+    }
+
+    function switchTab(tabName) {
+      ["home", "plan", "diary", "tools"].forEach(name => {
+        document.getElementById(`tab-${name}`).classList.add("hidden");
+        const nav = document.getElementById(`nav-${name}`);
+        nav.classList.remove("text-olive-700", "font-bold");
+        nav.classList.add("text-stone-400", "font-medium");
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      activeNav.classList.remove("text-stone-400", "font-medium");
+      activeNav.classList.add("text-olive-700", "font-bold");
+
+      if (tabName === "plan") {
+        renderMonthTabStrip();
+        renderPlanList();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== 5. 묵상 일기 저장 / 수정 / 삭제 ====================
+    function handleSaveDiary(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editingDiaryId").value;
+      const date = document.getElementById("diaryDateInput").value;
+      const passage = document.getElementById("diaryPassageInput").value.trim();
+      const verse = document.getElementById("diaryVerseInput").value.trim();
+      const reflection = document.getElementById("diaryReflectionInput").value.trim();
+      const prayer = document.getElementById("diaryPrayerInput").value.trim();
+
+      if (editId) {
+        const target = appState.diaries.find(d => d.id === editId);
+        if (target) {
+          Object.assign(target, { date, passage, verse, reflection, prayer });
+          showToast("묵상 일기가 수정되었습니다.");
+        }
+      } else {
+        appState.diaries.push({
+          id: "diary_" + Date.now(),
+          date,
+          passage,
+          verse,
+          reflection,
+          prayer
+        });
+        showToast("은혜의 묵상이 저장되었습니다.");
+      }
+
+      saveAppState();
+      resetDiaryForm();
+      renderDiaryArchive();
+      renderHomeStats();
+      renderPlanList();
+    }
+
+    function startEditDiary(id) {
+      const entry = appState.diaries.find(d => d.id === id);
+      if (!entry) return;
+
+      document.getElementById("editingDiaryId").value = entry.id;
+      document.getElementById("diaryDateInput").value = entry.date;
+      document.getElementById("diaryPassageInput").value = entry.passage;
+      document.getElementById("diaryVerseInput").value = entry.verse;
+      document.getElementById("diaryReflectionInput").value = entry.reflection;
+      document.getElementById("diaryPrayerInput").value = entry.prayer || "";
+
+      document.getElementById("diaryFormHeading").textContent = "묵상 일기 수정하기";
+      document.getElementById("diarySubmitLabel").textContent = "수정 내용 저장하기";
+      document.getElementById("cancelDiaryEditBtn").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteDiary(id) {
+      appState.diaries = appState.diaries.filter(d => d.id !== id);
+      saveAppState();
+      renderDiaryArchive();
+      renderHomeStats();
+      renderPlanList();
+      showToast("묵상 일기가 삭제되었습니다.");
+    }
+
+    function resetDiaryForm() {
+      document.getElementById("diaryForm").reset();
+      document.getElementById("editingDiaryId").value = "";
+      const focusItem = PLAN_2027[focusDayNumber - 1] || PLAN_2027[0];
+      document.getElementById("diaryDateInput").value = focusItem.isoDate;
+      document.getElementById("diaryFormHeading").textContent = "오늘의 은혜 묵상 쓰기";
+      document.getElementById("diarySubmitLabel").textContent = "은혜의 묵상 저장하기";
+      document.getElementById("cancelDiaryEditBtn").classList.add("hidden");
+    }
+
+    // ==================== 6. 프로필 모달 ====================
+    function openProfileModal() {
+      document.getElementById("profileNameInput").value = appState.userName;
+      document.getElementById("profileGoalInput").value = appState.userGoal;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    function handleSaveProfile(e) {
+      e.preventDefault();
+      appState.userName = document.getElementById("profileNameInput").value.trim() || "사랑하는 성도";
+      appState.userGoal = document.getElementById("profileGoalInput").value.trim();
+      saveAppState();
+      renderHeaderProfile();
+      closeProfileModal();
+      showToast("이름과 신앙 다짐이 저장되었습니다.");
+    }
+
+    // ==================== 7. HTML5 Canvas 은혜 엽서 이미지 렌더링 ====================
+    function openShareCardModal(mode, diaryId = null) {
+      document.getElementById("shareCardModal").classList.remove("hidden");
+      renderGraceCardCanvas(mode, diaryId);
+    }
+
+    function closeShareCardModal() {
+      document.getElementById("shareCardModal").classList.add("hidden");
+    }
+
+    function renderGraceCardCanvas(mode, diaryId) {
+      const canvas = document.getElementById("graceCardCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // 1. 따뜻한 아이보리 종이 질감 그라데이션 배경
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#FAF7F0");
+      bg.addColorStop(1, "#EFE7D6");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. 골드 & 딥 올리브 이중 테두리
+      ctx.strokeStyle = "#C59B27";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, w - 72, h - 72);
+
+      ctx.strokeStyle = "rgba(46, 74, 54, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(52, 52, w - 104, h - 104);
+
+      // 3. 상단 일러스트 아이콘 (후광 + 십자가)
+      ctx.save();
+      ctx.translate(w / 2, 132);
+      ctx.fillStyle = "rgba(197, 155, 39, 0.16)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 48, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#2E4A36";
+      ctx.fillRect(-3.5, -26, 7, 52);
+      ctx.fillRect(-19, -11, 38, 7);
+      ctx.restore();
+
+      ctx.fillStyle = "#A37D1A";
+      ctx.font = '600 22px "Noto Sans KR", sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText("2027년 신약 1독 은혜 여정", w / 2, 222);
+
+      if (mode === "progress") {
+        // [A] 신약 월별 달성 현황 카드
+        const done = appState.completedDays.length;
+        const pct = ((done / PLAN_2027.length) * 100).toFixed(1);
+
+        ctx.fillStyle = "#2E4A36";
+        ctx.font = 'bold 40px "Noto Serif KR", serif';
+        ctx.fillText(`${appState.userName}님의 말씀 발자취`, w / 2, 282);
+
+        // 요약 배지
+        ctx.fillStyle = "#2E4A36";
+        roundRect(ctx, 130, 322, w - 260, 108, 28);
+        ctx.fill();
+
+        ctx.fillStyle = "#F3E2BA";
+        ctx.font = '500 21px "Noto Sans KR", sans-serif';
+        ctx.fillText("2027년 신약 1독 달성률", w / 2, 364);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = 'bold 42px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${pct}%  (${done} / 260일)`, w / 2, 412);
+
+        // 1월~12월 4열 x 3행 스탬프 카드
+        const cols = 4;
+        const boxW = 148;
+        const boxH = 112;
+        const gap = 18;
+        const startX = (w - (cols * boxW + (cols - 1) * gap)) / 2;
+        const startY = 472;
+
+        for (let m = 1; m <= 12; m++) {
+          const r = Math.floor((m - 1) / cols);
+          const c = (m - 1) % cols;
+          const x = startX + c * (boxW + gap);
+          const y = startY + r * (boxH + gap);
+
+          const mItems = PLAN_2027.filter(p => p.month === m);
+          const mDone = mItems.filter(p => appState.completedDays.includes(p.day)).length;
+          const isComplete = mDone === mItems.length;
+
+          ctx.fillStyle = isComplete ? "#2E4A36" : "#FFFFFF";
+          roundRect(ctx, x, y, boxW, boxH, 20);
+          ctx.fill();
+
+          ctx.strokeStyle = isComplete ? "#C59B27" : "#DFD5C3";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = isComplete ? "#F3E2BA" : "#2E4A36";
+          ctx.font = 'bold 24px "Noto Serif KR", serif';
+          ctx.fillText(`${m}월`, x + boxW / 2, y + 44);
+
+          ctx.fillStyle = isComplete ? "#D6B148" : "#6B726D";
+          ctx.font = '600 20px "Noto Sans KR", sans-serif';
+          ctx.fillText(isComplete ? "★ 완독" : `${mDone}/${mItems.length}일`, x + boxW / 2, y + 82);
+        }
+      } else {
+        // [B] 나의 묵상 구절 엽서 카드
+        let verseText = "주의 말씀은 내 발에 등이요 내 길에 빛이니이다";
+        let verseRef = "시편 119편 105절";
+        let reflectionText = appState.userGoal;
+
+        if (mode === "diary" && diaryId) {
+          const target = appState.diaries.find(d => d.id === diaryId);
+          if (target) {
+            verseText = target.verse;
+            verseRef = `${target.passage} · ${target.date}`;
+            reflectionText = target.reflection;
+          }
+        } else if (appState.diaries.length > 0) {
+          const latest = [...appState.diaries].sort((a, b) => b.date.localeCompare(a.date))[0];
+          verseText = latest.verse;
+          verseRef = `${latest.passage} · ${latest.date}`;
+          reflectionText = latest.reflection;
+        }
+
+        ctx.fillStyle = "#2E4A36";
+        ctx.font = 'bold 36px "Noto Serif KR", serif';
+        ctx.fillText("오늘 마음에 새긴 말씀", w / 2, 284);
+
+        ctx.fillStyle = "#1E2620";
+        ctx.font = 'bold 33px "Noto Serif KR", serif';
+        const nextY = wrapCanvasText(ctx, `"${verseText}"`, w / 2, 385, w - 180, 52);
+
+        ctx.fillStyle = "#A37D1A";
+        ctx.font = '600 23px "Noto Sans KR", sans-serif';
+        ctx.fillText(`— ${verseRef} —`, w / 2, nextY + 38);
+
+        if (reflectionText) {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+          roundRect(ctx, 95, nextY + 86, w - 190, 180, 24);
+          ctx.fill();
+
+          ctx.fillStyle = "#455048";
+          ctx.font = '400 22px "Noto Sans KR", sans-serif';
+          const shortText = reflectionText.length > 80 ? reflectionText.slice(0, 80) + "..." : reflectionText;
+          wrapCanvasText(ctx, shortText, w / 2, nextY + 145, w - 240, 36);
+        }
+      }
+
+      // 하단 서명
+      ctx.fillStyle = "#6B726D";
+      ctx.font = '500 20px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${appState.userName} · 2027 온라인 성경읽기표`, w / 2, h - 76);
+    }
+
+    function downloadGraceCardPng() {
+      const canvas = document.getElementById("graceCardCanvas");
+      const link = document.createElement("a");
+      link.download = `2027_성경읽기_은혜엽서_${appState.userName}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("은혜 엽서 이미지(.png)가 저장되었습니다!");
+    }
+
+    async function shareGraceCardSystem() {
+      const canvas = document.getElementById("graceCardCanvas");
+      canvas.toBlob(async blob => {
+        if (!blob) return;
+        const file = new File([blob], "2027-bible-grace-card.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              title: `${appState.userName}님의 2027 성경읽기 은혜 카드`,
+              text: "올해도 말씀과 동행하는 복된 한 해 되세요!",
+              files: [file]
+            });
+          } catch (err) {
+            // 공유 취소 시 무시
+          }
+        } else {
+          downloadGraceCardPng();
+        }
+      });
+    }
+
+    // ==================== 8. JSON 백업 / 복원 / 초기화 ====================
+    function exportJsonBackup() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `2027성경읽기_백업_${appState.userName}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("개인 성경읽기 백업 파일이 저장되었습니다.");
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data && Array.isArray(data.completedDays)) {
+            appState = {
+              userName: data.userName || "사랑하는 성도",
+              userGoal: data.userGoal || "",
+              planVersion: "nt260",
+              completedDays: data.planVersion === "nt260" ? data.completedDays : [],
+              diaries: data.diaries || []
+            };
+            saveAppState();
+            focusDayNumber = detectInitialFocusDay();
+            renderAll();
+            showToast("백업 파일에서 기록을 성공적으로 복원했습니다!");
+          } else {
+            showToast("올바른 성경읽기 백업 파일이 아닙니다.");
+          }
+        } catch (err) {
+          showToast("백업 파일을 읽는 중 오류가 발생했습니다.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function openResetModal() {
+      document.getElementById("resetConfirmModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetConfirmModal").classList.add("hidden");
+    }
+
+    function executeResetAll() {
+      appState.completedDays = [];
+      appState.diaries = [];
+      saveAppState();
+      focusDayNumber = 1;
+      renderAll();
+      closeResetModal();
+      showToast("모든 통독 체크와 묵상 기록이 초기화되었습니다.");
+    }
+
+    // ==================== 9. 유틸리티 ====================
+    function showToast(message) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = message;
+      banner.classList.remove("opacity-0", "-translate-y-2");
+      banner.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.remove("opacity-100", "translate-y-0");
+        banner.classList.add("opacity-0", "-translate-y-2");
+      }, 2400);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return "";
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const chars = text.split("");
+      let line = "";
+      let curY = y;
+
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line, x, curY);
+          line = chars[i];
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, curY);
+      return curY;
+    }
+
+    // 초기화 실행
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppState();
+      focusDayNumber = detectInitialFocusDay();
+      selectedMonth = PLAN_2027[focusDayNumber - 1].month;
+      document.getElementById("diaryDateInput").value = PLAN_2027[focusDayNumber - 1].isoDate;
+      renderAll();
+    });
+  </script>
+</body>
+</html>
