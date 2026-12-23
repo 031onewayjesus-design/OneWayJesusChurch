@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오직예수로교회 | 성탄의 기쁨과 평강</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="오직예수로교회" />
+  <meta property="og:title" content="오직예수로교회 | 성탄의 기쁨과 평강" />
+  <meta property="og:description" content="성탄의 밤, 따뜻한 선물을 남겼습니다. 별을 눌러 확인해 보세요." />
+  <meta property="og:url" content="https://onewayjesuschurch.netlify.app/christmas/" />
+  <meta property="og:image" content="https://onewayjesuschurch.netlify.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="오직예수로교회 | 성탄의 기쁨과 평강" />
+  <meta name="twitter:description" content="성탄의 밤, 따뜻한 선물을 남겼습니다. 별을 눌러 확인해 보세요." />
+  <meta name="twitter:image" content="https://onewayjesuschurch.netlify.app/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #162238 0%, #090e1a 60%, #05070d 100%);
+      color: #f5efe2;
+      font-family: 'Noto Serif KR', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    canvas#snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 440px;
+      text-align: center;
+      padding: 40px 28px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(212, 175, 55, 0.05);
+      transition: all 0.8s ease;
+    }
+
+    .subtitle-top {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.28em;
+      color: #d4af37;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      opacity: 0.9;
+    }
+
+    /* 별 버튼 영역 */
+    .star-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 0 24px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .star-stage.hidden {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 20px;
+      outline: none;
+      position: relative;
+      animation: float 3.2s ease-in-out infinite;
+    }
+
+    .star-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 110px;
+      height: 110px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 211, 114, 0.45) 0%, rgba(212, 175, 55, 0.12) 45%, transparent 72%);
+      animation: pulse 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .star-svg {
+      width: 78px;
+      height: 78px;
+      filter: drop-shadow(0 0 14px rgba(245, 211, 114, 0.85));
+      transition: transform 0.3s ease;
+    }
+
+    .star-btn:hover .star-svg,
+    .star-btn:active .star-svg {
+      transform: scale(1.12);
+    }
+
+    .guide-text {
+      margin-top: 22px;
+      font-size: 0.98rem;
+      font-weight: 300;
+      color: #e6dcc8;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+    }
+
+    .guide-hint {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #d4af37;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      animation: blink 2.2s ease-in-out infinite;
+    }
+
+    /* 메시지 카드 영역 */
+    .message-stage {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 1.1s ease 0.2s, transform 1.1s ease 0.2s, max-height 0.8s ease;
+    }
+
+    .message-stage.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      max-height: 600px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 18px auto 24px;
+    }
+
+    .bible-verse {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: #f4d88c;
+      font-weight: 400;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .bible-ref {
+      font-size: 0.78rem;
+      color: #c5b48e;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+
+    .greeting {
+      font-size: 0.96rem;
+      line-height: 1.95;
+      font-weight: 300;
+      color: #efe8da;
+      word-break: keep-all;
+      margin-bottom: 28px;
+    }
+
+    .church-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #d4af37;
+      letter-spacing: 0.14em;
+      margin-bottom: 18px;
+    }
+
+    .replay-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #d4af37;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.75rem;
+      padding: 7px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: all 0.3s ease;
+    }
+
+    .replay-btn:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+      50% { transform: translate(-50%, -50%) scale(1.22); opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="container">
+    <div class="subtitle-top">Merry Christmas</div>
+
+    <!-- 초기 화면: 반짝이는 별 -->
+    <div class="star-stage" id="starStage">
+      <button class="star-btn" id="openBtn" aria-label="별을 눌러 메시지 열기">
+        <div class="star-glow"></div>
+        <svg class="star-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 4L59.8 36.2L94 46L59.8 55.8L50 88L40.2 55.8L6 46L40.2 36.2L50 4Z" fill="url(#goldGrad)"/>
+          <defs>
+            <linearGradient id="goldGrad" x1="50" y1="4" x2="50" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF5CC"/>
+              <stop offset="50%" stop-color="#F1C95C"/>
+              <stop offset="100%" stop-color="#C99722"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </button>
+      <p class="guide-text">
+        성탄의 밤, 따뜻한 선물을 남겼습니다.
+      </p>
+      <span class="guide-hint">✨ 별을 터치해 보세요</span>
+    </div>
+
+    <!-- 클릭 후 나타나는 성탄 메시지 -->
+    <div class="message-stage" id="messageStage">
+      <div class="divider"></div>
+      <p class="bible-verse">
+        “지극히 높은 곳에서는 하나님께 영광이요<br>
+        땅에서는 하나님이 기뻐하신 사람들 중에 평화로다”
+      </p>
+      <p class="bible-ref">누가복음 2장 14절</p>
+
+      <p class="greeting">
+        가장 낮은 곳에 빛으로 오신<br>
+        예수님의 탄생을 함께 기뻐합니다.<br><br>
+        올 한 해 동행해 주신 은혜에 감사드리며,<br>
+        주님이 주시는 참된 평강과 기쁨이<br>
+        가정마다 가득하시길 기도합니다.<br><br>
+        사랑하고 축복합니다.
+      </p>
+
+      <div class="church-name">오직예수로교회 드림</div>
+      <button class="replay-btn" id="replayBtn">다시 보기</button>
+    </div>
+  </div>
+
+  <script>
+    // 별 클릭 인터랙션
+    const openBtn = document.getElementById('openBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const starStage = document.getElementById('starStage');
+    const messageStage = document.getElementById('messageStage');
+
+    openBtn.addEventListener('click', () => {
+      starStage.classList.add('hidden');
+      messageStage.classList.add('visible');
+    });
+
+    replayBtn.addEventListener('click', () => {
+      messageStage.classList.remove('visible');
+      setTimeout(() => {
+        starStage.classList.remove('hidden');
+      }, 300);
+    });
+
+    // 은은한 눈 애니메이션
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const flakes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.2 + 0.6,
+      d: Math.random() * 0.8 + 0.3,
+      vx: (Math.random() - 0.5) * 0.4,
+      opacity: Math.random() * 0.6 + 0.2
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach(f => {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255, 248, 225, ${f.opacity})`;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        f.y += f.d;
+        f.x += f.vx;
+
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      });
+      requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
