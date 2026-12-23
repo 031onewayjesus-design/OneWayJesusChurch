@@ -343,14 +343,14 @@
       renderer.setClearColor(0x04070f, 1);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.06;
       const canvas = renderer.domElement;
       canvas.setAttribute('aria-hidden', 'true');
       mount.appendChild(canvas);
 
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x04070f);
-      scene.fog = new THREE.FogExp2(0x081221, 0.0085);
+      scene.fog = new THREE.FogExp2(0x081221, 0.0095);
 
       const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 1000);
       scene.add(camera);
@@ -404,7 +404,7 @@
         const c2 = new THREE.Mesh(new THREE.SphereGeometry(2.2, 8, 8), coolMat); c2.position.set(11, 6, -6); es.add(c2);
         const envRT = pmrem.fromScene(es, 0.05);
         scene.environment = envRT.texture;
-        if ('environmentIntensity' in scene) scene.environmentIntensity = 0.9;
+        if ('environmentIntensity' in scene) scene.environmentIntensity = 0.6;
         pmrem.dispose();
       } catch (err) {
         console.warn('environment skipped', err);
@@ -535,14 +535,14 @@
                            + sin(x*13.0 - uTime*0.16 + uSeed*9.0)*0.028
                            + sin(x*3.0 + uTime*0.10 + uSeed)*0.045;
                 float yy = y + wave;
-                float body = smoothstep(0.0, 0.07, yy) * (1.0 - smoothstep(0.10, 0.72, yy));
+                float body = smoothstep(0.0, 0.05, yy) * (1.0 - smoothstep(0.12, 0.88, yy));
                 float rays = 0.55 + 0.45 * sin(x*60.0 + sin(yy*9.0 + uTime*0.35)*1.8 + uSeed*25.0);
                 rays *= 0.72 + 0.28 * sin(x*17.0 - uTime*0.25 + uSeed*3.0);
                 float flick = 0.82 + 0.18 * sin(uTime*0.6 + uSeed*6.0 + x*5.0);
                 float a = body * rays * flick * edge * uOp;
                 vec3 col = mix(uColA, uColB, smoothstep(0.02, 0.35, yy));
                 col = mix(col, uColC, smoothstep(0.30, 0.80, yy));
-                gl_FragColor = vec4(col * a, a);
+                gl_FragColor = vec4(col * a * 1.45, a * 0.9);
               }`
           });
           const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
@@ -553,9 +553,9 @@
           scene.add(mesh);
           auroraMats.push(mat);
         };
-        mkRibbon(360, 90, -40, 78, -165, -0.10, 0.05, 0.3, 0x1cf0a8, 0x22c8e8, 0x3a6bff, 0.55);
-        mkRibbon(300, 70, 55, 70, -175, 0.08, -0.06, 1.7, 0x25e8b0, 0x1fb4e6, 0x4b58f0, 0.45);
-        mkRibbon(240, 60, -105, 62, -185, -0.04, 0.10, 2.9, 0x1fd8a0, 0x2a9de0, 0x5a4de0, 0.38);
+        mkRibbon(360, 82, -40, 54, -165, -0.10, 0.05, 0.3, 0x1cf0a8, 0x22c8e8, 0x3a6bff, 1.0);
+        mkRibbon(300, 70, 55, 50, -175, 0.08, -0.06, 1.7, 0x25e8b0, 0x1fb4e6, 0x4b58f0, 0.85);
+        mkRibbon(240, 62, -105, 46, -185, -0.04, 0.10, 2.9, 0x1fd8a0, 0x2a9de0, 0x5a4de0, 0.7);
       }
 
       // ---------- snowy terrain ----------
@@ -583,7 +583,7 @@
           tp.setY(i, terrainH(x, z));
         }
         tg.computeVertexNormals();
-        const ground = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: 0xdbe6fa, roughness: 0.95, metalness: 0.0, envMapIntensity: 0.45 }));
+        const ground = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: 0x9fb4d8, roughness: 0.95, metalness: 0.0, envMapIntensity: 0.35 }));
         scene.add(ground);
       }
 
@@ -604,9 +604,9 @@
 
       // ---------- snow mounds ----------
       {
-        const moundMat = new THREE.MeshStandardMaterial({ color: 0xe4edfc, roughness: 0.95, envMapIntensity: 0.45 });
+        const moundMat = new THREE.MeshStandardMaterial({ color: 0xa9bde0, roughness: 0.95, envMapIntensity: 0.35 });
         const moundGeo = new THREE.SphereGeometry(1, 16, 10);
-        [[-2.6, 2.6, 1.0, 0.26], [2.7, 2.2, 1.2, 0.24], [-2.1, 0.8, 0.9, 0.2], [2.5, 0.5, 0.85, 0.2], [0.0, 0.8, 1.25, 0.18], [-3.2, 1.4, 1.1, 0.28], [3.4, 1.1, 1.0, 0.24], [0.6, 4.3, 0.9, 0.14], [-1.9, 3.6, 0.8, 0.14]].forEach(([x, z, r, sy]) => {
+        [[-2.6, 2.6, 1.0, 0.22], [2.7, 2.2, 1.2, 0.2], [-2.1, 0.8, 0.9, 0.16], [2.5, 0.5, 0.85, 0.16], [0.0, 0.8, 1.25, 0.14], [-3.2, 1.4, 1.1, 0.22], [3.4, 1.1, 1.0, 0.2], [0.6, 4.3, 0.9, 0.1], [-1.9, 3.6, 0.8, 0.1]].forEach(([x, z, r, sy]) => {
           const m = new THREE.Mesh(moundGeo, moundMat);
           m.position.set(x, 0.02, z);
           m.scale.set(r, sy, r * 0.8);
@@ -789,7 +789,7 @@
             float tw = 0.68 + 0.32 * sin(uTime * 2.6 + aPhase * 50.0);
             float on = smoothstep(0.0, 1.0, uOn);
             vGlow = mix(0.10, 1.0 * tw, on);
-            gl_PointSize = aSize * (0.55 + 0.45 * on) * uPxPerUnit / max(1.0, -mv.z);
+            gl_PointSize = aSize * (0.6 + 0.5 * on) * uPxPerUnit / max(1.0, -mv.z);
             gl_Position = projectionMatrix * mv;
           }`,
         fragmentShader: `
@@ -818,7 +818,7 @@
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(fpos), 3));
         const ph = new Float32Array(n), sz = new Float32Array(n);
-        for (let i = 0; i < n; i++) { ph[i] = Math.random(); sz[i] = rand(0.09, 0.2); }
+        for (let i = 0; i < n; i++) { ph[i] = Math.random(); sz[i] = rand(0.12, 0.24); }
         g.setAttribute('aPhase', new THREE.BufferAttribute(ph, 1));
         g.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
         const fairy = new THREE.Points(g, fairyMat);
@@ -916,8 +916,8 @@
         return geo;
       })();
       const starMat = new THREE.MeshStandardMaterial({
-        color: 0xffcf58, metalness: 0.82, roughness: 0.22,
-        emissive: 0xff9c22, emissiveIntensity: 0.85, envMapIntensity: 1.4
+        color: 0xffc748, metalness: 0.8, roughness: 0.24,
+        emissive: 0xff8f1a, emissiveIntensity: 0.55, envMapIntensity: 1.4
       });
       const star = new THREE.Mesh(starGeo, starMat);
       scene.add(star);
@@ -930,7 +930,7 @@
         gr.addColorStop(1, 'rgba(255,150,40,0)');
         g.fillStyle = gr; g.fillRect(0, 0, w, h);
       });
-      const haloMat = new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, opacity: 0.85 });
+      const haloMat = new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, opacity: 0.62 });
       const halo = new THREE.Sprite(haloMat);
       halo.renderOrder = 6;
       scene.add(halo);
@@ -942,13 +942,13 @@
       scene.add(starHit);
 
       // ---------- lights ----------
-      scene.add(new THREE.HemisphereLight(0x8fb4ff, 0x0a1424, 0.5));
-      scene.add(new THREE.AmbientLight(0x24395c, 0.5));
-      const keyLight = new THREE.DirectionalLight(0xbdd6ff, 1.55); keyLight.position.set(-16, 26, 20); scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0x7fb0ff, 1.1); rimLight.position.set(16, 20, -26); scene.add(rimLight);
+      scene.add(new THREE.HemisphereLight(0x8fb4ff, 0x0a1424, 0.38));
+      scene.add(new THREE.AmbientLight(0x24395c, 0.32));
+      const keyLight = new THREE.DirectionalLight(0xbdd6ff, 0.85); keyLight.position.set(-16, 26, 20); scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x7fb0ff, 0.9); rimLight.position.set(16, 20, -26); scene.add(rimLight);
       const starLight = new THREE.PointLight(0xffc064, 12, 24, 2); scene.add(starLight);
       const treeLight = new THREE.PointLight(0xffcf8a, 0, 20, 2); treeLight.position.set(0, 4.4, 3.2); scene.add(treeLight);
-      const fillLight = new THREE.PointLight(0xbfd4ff, 9, 40, 2); fillLight.position.set(2, 5, 13); scene.add(fillLight);
+      const fillLight = new THREE.PointLight(0xbfd4ff, 6, 40, 2); fillLight.position.set(2, 5, 13); scene.add(fillLight);
 
       // ---------- falling snow ----------
       const snowMat = new THREE.ShaderMaterial({
@@ -1097,7 +1097,7 @@
 
       const VIEW = {
         intro: { target: new THREE.Vector3(0, 1.13, 1.4), dir: new THREE.Vector3(0, 0.105, 1).normalize(), width: 6.2, height: 6.4 },
-        lit: { target: new THREE.Vector3(0, 4.3, 0.2), dir: new THREE.Vector3(0, 0.02, 1).normalize(), width: 9.2, height: 11.8 }
+        lit: { target: new THREE.Vector3(0, 4.15, 0.2), dir: new THREE.Vector3(0, 0.02, 1).normalize(), width: 9.2, height: 12.2 }
       };
       function fovFor(aspect) { return aspect < 0.75 ? 52 : (aspect < 1.05 ? 46 : 42); }
       function framing(key) {
@@ -1135,7 +1135,7 @@
         const vf = camera.fov * Math.PI / 360;
         const hf = Math.atan(Math.tan(vf) * camera.aspect);
         const az = -hf * 0.60;
-        const el = vf * 0.62;
+        const el = vf * 0.50;
         moonGroup.position.set(Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist + 4, -Math.cos(az) * Math.cos(el) * dist);
       }
       function updatePxPerUnit() {
@@ -1237,7 +1237,7 @@
         lightsOn = smoothstep(0.6, 0.97, p);
         fairyMat.uniforms.uOn.value = lightsOn;
         treeLight.intensity = 6 * lightsOn;
-        starLight.intensity = lerp(12, 34, e);
+        starLight.intensity = lerp(12, 30, e);
         flight.count += dt * 130;
         while (flight.count >= 1) {
           flight.count -= 1;
@@ -1268,7 +1268,7 @@
           if (q >= 1) landPop = 0;
         }
         star.scale.setScalar(s);
-        starLight.intensity = 34 + Math.sin(timeAcc * 2.5) * 2;
+        starLight.intensity = 30 + Math.sin(timeAcc * 2.5) * 2;
         treeLight.intensity = 6 * lightsOn;
         fairyMat.uniforms.uOn.value = lightsOn;
         glintAcc += dt;
@@ -1292,7 +1292,7 @@
         lightsOn = 1 - smoothstep(0, 0.55, p);
         fairyMat.uniforms.uOn.value = lightsOn;
         treeLight.intensity = 6 * lightsOn;
-        starLight.intensity = lerp(34, 12, e);
+        starLight.intensity = lerp(30, 12, e);
         flight.count += dt * 45 * (1 - p);
         while (flight.count >= 1) {
           flight.count -= 1;
@@ -1405,9 +1405,9 @@
         halo.position.copy(star.position);
         const glowAmt = smoothstep(0.0, 1.0, lightsOn);
         const pulse = 1 + 0.07 * Math.sin(timeAcc * 2.4);
-        const hs = lerp(2.3, 5.6, glowAmt) * pulse;
+        const hs = lerp(2.2, 4.9, glowAmt) * pulse;
         halo.scale.set(hs, hs, 1);
-        haloMat.opacity = 0.78 + 0.08 * Math.sin(timeAcc * 2.4);
+        haloMat.opacity = 0.56 + 0.06 * Math.sin(timeAcc * 2.4);
         starHit.position.copy(star.position);
         starLight.position.set(star.position.x, star.position.y + 0.35, star.position.z + 1.6);
       }
