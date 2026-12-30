@@ -262,6 +262,25 @@
                     </p>
                 </div>
 
+                <!-- 개인정보 수집·이용 동의 (필수) -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                    <label for="privacy-consent" class="flex items-start gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="privacy-consent" name="privacy-consent" required
+                            style="accent-color:#1E2A4A;"
+                            class="mt-0.5 w-4 h-4 shrink-0 rounded border-slate-300">
+                        <span class="text-xs font-semibold text-slate-700 leading-relaxed">
+                            <span class="text-rose-500">[필수]</span> 개인정보 수집 및 이용에 동의합니다.
+                        </span>
+                    </label>
+                    <div class="bg-church-sand/70 border border-church-gold/25 rounded-xl p-3 text-[11px] text-slate-600 leading-relaxed space-y-1">
+                        <p><strong class="text-church-navy">수집 목적:</strong> 2027년 새해 담임목사 개인 기도 및 목양·심방 연락</p>
+                        <p><strong class="text-church-navy">수집 항목:</strong> 성함(필수), 연락처(선택), 기도제목 내용(가정·건강·직장·교회·기타)</p>
+                        <p><strong class="text-church-navy">보유·이용 기간:</strong> 2027년 12월 31일까지 보관 후 지체 없이 파기 (삭제 요청 시 즉시 파기)</p>
+                        <p><strong class="text-church-navy">동의 거부 권리:</strong> 동의를 거부할 수 있으나, 거부 시 온라인 기도제목 제출이 제한됩니다.</p>
+                        <p class="pt-1"><a href="/privacy/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-church-navy font-semibold underline underline-offset-2 decoration-church-gold">개인정보 처리방침 보기 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a></p>
+                    </div>
+                </div>
+
                 <!-- 목사님께 보내기 버튼 -->
                 <button type="submit" id="submit-btn"
                     class="w-full py-4 rounded-2xl bg-church-navy hover:bg-church-navyLight active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-church-navy/20 transition flex items-center justify-center space-x-2">
@@ -463,6 +482,13 @@
 
     </main>
 
+    <!-- 페이지 하단 안내 -->
+    <footer class="px-6 pt-1 pb-3 text-center no-print">
+        <a href="/privacy/" class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-church-navy transition underline underline-offset-2">
+            <i class="fa-solid fa-shield-halved text-[10px]"></i>개인정보 처리방침
+        </a>
+    </footer>
+
     <!-- 하단 네비게이션 바 (3개 탭) -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-2 flex justify-around items-center z-40 no-print">
         <button id="nav-member" class="flex-1 flex flex-col items-center py-1.5 text-church-navy transition">
@@ -555,6 +581,7 @@
     const navCommunity = document.getElementById('nav-community');
     const navPastor = document.getElementById('nav-pastor');
     const prayerForm = document.getElementById('prayer-form');
+    const privacyConsent = document.getElementById('privacy-consent');
     const communityForm = document.getElementById('community-form');
     const submitBtn = document.getElementById('submit-btn');
     const commSubmitBtn = document.getElementById('comm-submit-btn');
@@ -886,6 +913,11 @@
         }
         if (!family && !health && !work && !church && !other) {
             showToast('기도제목을 최소 1개 이상 작성해 주세요.');
+            return;
+        }
+        if (!privacyConsent.checked) {
+            showToast('개인정보 수집 및 이용에 동의해 주세요.');
+            privacyConsent.focus();
             return;
         }
 
